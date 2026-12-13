@@ -1,8 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import {
+  CheckCircle2,
+  Database,
+  Megaphone,
+  Monitor,
+  Moon,
+  Palette,
+  Sun,
+  Wrench,
+} from "lucide-react";
 import { useTheme } from "@/components/ThemeContext";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { Badge } from "@/components/ui/Badge";
 
 export default function GlobalSettings() {
   const { theme, setTheme } = useTheme();
@@ -18,128 +29,153 @@ export default function GlobalSettings() {
   };
 
   return (
-    <div className="flex-1 flex flex-col overflow-hidden bg-[#0f1117]">
+    <div className="flex-1 flex flex-col overflow-hidden bg-canvas">
       {/* Toast Alert */}
       {toast && (
-        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl border border-[#0d9488] bg-[#0d9488]/30 text-[#5eead4] shadow-2xl flex items-center gap-2 max-w-md text-xs font-semibold backdrop-blur-md animate-in fade-in slide-in-from-top-2 duration-200">
-          <span className="material-symbols-outlined text-[18px]">check_circle</span>
+        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl border border-success/30 bg-success-soft text-success-fg shadow-dropdown flex items-center gap-2 max-w-md text-xs font-semibold backdrop-blur-md">
+          <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>{toast}</span>
         </div>
       )}
 
-      {/* Top Header Bar */}
-      <header className="h-14 border-b border-white/[0.08] bg-[#141721] flex items-center justify-between px-6 shrink-0 select-none">
-        <div className="flex items-center gap-2.5">
-          <Link href="/" className="text-[12px] font-semibold text-[#6b7280] hover:text-white transition-colors">
-            Dashboard
-          </Link>
-          <span className="text-[#3f4451] text-[12px]">/</span>
-          <h2 className="text-[13px] font-bold text-white tracking-wide">System & App Configuration</h2>
-        </div>
-      </header>
+      <PageHeader
+        title="System & App Configuration"
+        breadcrumb={[
+          { label: "Dashboard", href: "/" },
+          { label: "Settings" },
+        ]}
+      />
 
-      {/* Main Content Area */}
-      <div className="flex-1 overflow-y-auto custom-scrollbar p-6 max-w-6xl mx-auto w-full pb-16 space-y-6">
+      <div className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 max-w-5xl mx-auto w-full pb-16 space-y-6">
         {/* Section 1: Appearance & Theme Switcher */}
-        <div className="bg-[#141721] border border-white/[0.06] rounded-xl p-5 shadow-sm">
-          <div className="flex items-center gap-2.5 mb-4">
-            <span className="material-symbols-outlined text-[20px] text-[#a78bfa]">palette</span>
+        <section className="bg-surface border border-border rounded-xl p-5 sm:p-6 shadow-card">
+          <div className="flex items-start gap-3 mb-5">
+            <div className="h-9 w-9 rounded-lg bg-brand-soft text-brand-fg flex items-center justify-center shrink-0">
+              <Palette className="h-5 w-5" />
+            </div>
             <div>
-              <h3 className="text-[14px] font-bold text-white">Appearance & Theme (थिम छनौट)</h3>
-              <p className="text-[11px] text-[#6b7280]">Customize the console interface between Dark and Light mode.</p>
+              <h2 className="text-base font-bold text-fg-primary font-headline">
+                Appearance &amp; Theme (थिम छनौट)
+              </h2>
+              <p className="text-xs text-fg-muted mt-0.5">
+                Customize the console interface between Light, Dark, or System mode.
+              </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            {/* Dark Mode Card */}
-            <div
-              onClick={() => setTheme("dark")}
-              className={`p-4 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
-                theme === "dark"
-                  ? "bg-[#534AB7]/15 border-[#7c75ff] shadow-md shadow-[#534AB7]/20 ring-1 ring-[#7c75ff]"
-                  : "bg-[#10131a] border-white/[0.06] hover:border-white/[0.15]"
-              }`}
-            >
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[20px] text-[#c4b5fd]">dark_mode</span>
-                  <span className="text-[13px] font-bold text-white">Dark Theme</span>
-                </div>
-                {theme === "dark" && (
-                  <span className="size-2 rounded-full bg-[#7c75ff] animate-pulse"></span>
-                )}
-              </div>
-              <p className="text-[10.5px] text-[#9ca3af] mb-3 leading-relaxed">
-                Deep slate dark layout with rich purple glowing accents.
-              </p>
-              <div className="h-4 rounded bg-[#0f1117] border border-white/[0.1] flex items-center px-1.5 gap-1">
-                <span className="size-2 rounded-full bg-[#534AB7]"></span>
-                <span className="size-2 rounded-full bg-[#22c55e]"></span>
-              </div>
-            </div>
-
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             {/* Light Mode Card */}
-            <div
+            <button
+              type="button"
               onClick={() => setTheme("light")}
-              className={`p-4 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
+              className={`p-4 rounded-xl border text-left transition-all flex flex-col justify-between ${
                 theme === "light"
-                  ? "bg-[#534AB7]/15 border-[#7c75ff] shadow-md shadow-[#534AB7]/20 ring-1 ring-[#7c75ff]"
-                  : "bg-[#10131a] border-white/[0.06] hover:border-white/[0.15]"
+                  ? "bg-brand-soft/60 border-brand ring-2 ring-brand/20 shadow-card"
+                  : "bg-subtle/50 border-border hover:border-border-strong"
               }`}
             >
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[20px] text-[#fbbf24]">light_mode</span>
-                  <span className="text-[13px] font-bold text-white">Light Theme</span>
+              <div>
+                <div className="flex items-center justify-between mb-2.5">
+                  <div className="flex items-center gap-2">
+                    <Sun className="h-4 w-4 text-warning" />
+                    <span className="text-sm font-bold text-fg-primary">
+                      Light Theme
+                    </span>
+                  </div>
+                  {theme === "light" && (
+                    <span className="h-2.5 w-2.5 rounded-full bg-brand" />
+                  )}
                 </div>
-                {theme === "light" && (
-                  <span className="size-2 rounded-full bg-[#7c75ff] animate-pulse"></span>
-                )}
+                <p className="text-xs text-fg-secondary mb-3 leading-relaxed">
+                  Clean crisp SaaS daylight surface with high readability.
+                </p>
               </div>
-              <p className="text-[10.5px] text-[#9ca3af] mb-3 leading-relaxed">
-                Clean crisp editorial light background with high contrast.
-              </p>
-              <div className="h-4 rounded bg-[#ffffff] border border-black/[0.1] flex items-center px-1.5 gap-1">
-                <span className="size-2 rounded-full bg-[#534AB7]"></span>
-                <span className="size-2 rounded-full bg-[#0d9488]"></span>
+              <div className="h-6 rounded-md bg-white border border-slate-200 flex items-center px-2 gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-indigo-600" />
+                <span className="h-2 w-2 rounded-full bg-emerald-600" />
+                <span className="h-1.5 w-10 rounded bg-slate-200 ml-auto" />
               </div>
-            </div>
+            </button>
+
+            {/* Dark Mode Card */}
+            <button
+              type="button"
+              onClick={() => setTheme("dark")}
+              className={`p-4 rounded-xl border text-left transition-all flex flex-col justify-between ${
+                theme === "dark"
+                  ? "bg-brand-soft/60 border-brand ring-2 ring-brand/20 shadow-card"
+                  : "bg-subtle/50 border-border hover:border-border-strong"
+              }`}
+            >
+              <div>
+                <div className="flex items-center justify-between mb-2.5">
+                  <div className="flex items-center gap-2">
+                    <Moon className="h-4 w-4 text-brand-fg" />
+                    <span className="text-sm font-bold text-fg-primary">
+                      Dark Theme
+                    </span>
+                  </div>
+                  {theme === "dark" && (
+                    <span className="h-2.5 w-2.5 rounded-full bg-brand" />
+                  )}
+                </div>
+                <p className="text-xs text-fg-secondary mb-3 leading-relaxed">
+                  Deep obsidian workspace crafted for low-light focus.
+                </p>
+              </div>
+              <div className="h-6 rounded-md bg-[#0B0D13] border border-slate-700 flex items-center px-2 gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-indigo-500" />
+                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                <span className="h-1.5 w-10 rounded bg-slate-700 ml-auto" />
+              </div>
+            </button>
 
             {/* System Sync Card */}
-            <div
+            <button
+              type="button"
               onClick={() => setTheme("system")}
-              className={`p-4 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
+              className={`p-4 rounded-xl border text-left transition-all flex flex-col justify-between ${
                 theme === "system"
-                  ? "bg-[#534AB7]/15 border-[#7c75ff] shadow-md shadow-[#534AB7]/20 ring-1 ring-[#7c75ff]"
-                  : "bg-[#10131a] border-white/[0.06] hover:border-white/[0.15]"
+                  ? "bg-brand-soft/60 border-brand ring-2 ring-brand/20 shadow-card"
+                  : "bg-subtle/50 border-border hover:border-border-strong"
               }`}
             >
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[20px] text-[#60a5fa]">devices</span>
-                  <span className="text-[13px] font-bold text-white">System Auto</span>
+              <div>
+                <div className="flex items-center justify-between mb-2.5">
+                  <div className="flex items-center gap-2">
+                    <Monitor className="h-4 w-4 text-info" />
+                    <span className="text-sm font-bold text-fg-primary">
+                      System Auto
+                    </span>
+                  </div>
+                  {theme === "system" && (
+                    <span className="h-2.5 w-2.5 rounded-full bg-brand" />
+                  )}
                 </div>
-                {theme === "system" && (
-                  <span className="size-2 rounded-full bg-[#7c75ff] animate-pulse"></span>
-                )}
+                <p className="text-xs text-fg-secondary mb-3 leading-relaxed">
+                  Automatically matches your OS daylight or night setting.
+                </p>
               </div>
-              <p className="text-[10.5px] text-[#9ca3af] mb-3 leading-relaxed">
-                Automatically matches your OS daylight / nighttime mode.
-              </p>
-              <div className="h-4 rounded bg-gradient-to-r from-[#0f1117] to-[#ffffff] border border-white/[0.1] flex items-center px-1.5 gap-1">
-                <span className="size-2 rounded-full bg-[#534AB7]"></span>
+              <div className="h-6 rounded-md bg-gradient-to-r from-white to-[#0B0D13] border border-border flex items-center px-2 gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-indigo-500" />
               </div>
-            </div>
+            </button>
           </div>
-        </div>
+        </section>
 
         {/* Section 2: Mobile App Notice Banner */}
-        <div className="bg-[#141721] border border-white/[0.06] rounded-xl p-5 shadow-sm">
-          <div className="flex items-center gap-2.5 mb-3.5">
-            <span className="material-symbols-outlined text-[20px] text-[#a78bfa]">campaign</span>
+        <section className="bg-surface border border-border rounded-xl p-5 sm:p-6 shadow-card">
+          <div className="flex items-start gap-3 mb-4">
+            <div className="h-9 w-9 rounded-lg bg-brand-soft text-brand-fg flex items-center justify-center shrink-0">
+              <Megaphone className="h-5 w-5" />
+            </div>
             <div>
-              <h3 className="text-[14px] font-bold text-white">Global Mobile App Notice Banner</h3>
-              <p className="text-[11px] text-[#6b7280]">Displayed at the top of the mobile app home screen for all students.</p>
+              <h2 className="text-base font-bold text-fg-primary font-headline">
+                Global Mobile App Notice Banner
+              </h2>
+              <p className="text-xs text-fg-muted mt-0.5">
+                Displayed at the top of the mobile app home screen for all students.
+              </p>
             </div>
           </div>
 
@@ -148,122 +184,153 @@ export default function GlobalSettings() {
               rows={3}
               value={noticeText}
               onChange={(e) => setNoticeText(e.target.value)}
-              className="w-full bg-[#10131a] border border-white/[0.08] focus:border-[#534AB7]/70 focus:ring-1 focus:ring-[#534AB7]/30 rounded-xl p-3.5 text-[13px] text-white font-[Mukta] leading-relaxed placeholder:text-[#3f4451] focus:outline-none transition-all"
+              className="w-full bg-surface border border-border-strong rounded-xl p-3.5 text-sm text-fg-primary font-nepali leading-relaxed placeholder:text-fg-muted transition-all"
               placeholder="Enter announcement text in Nepali or English..."
             />
 
-            <div className="flex items-center justify-between pt-1">
-              <span className="text-[11px] text-[#6b7280] italic">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <span className="text-xs text-fg-muted">
                 Changes take effect instantly on app reload.
               </span>
               <button
                 type="button"
                 onClick={handleSaveNotice}
-                className="px-5 py-2 bg-gradient-to-r from-[#534AB7] to-[#6358d4] hover:from-[#6358d4] hover:to-[#756cf0] text-white text-[11px] font-bold uppercase tracking-wider rounded-xl shadow-md shadow-[#534AB7]/25 transition-all transform active:scale-95"
+                className="px-4 py-2 bg-brand hover:bg-brand-hover text-white text-xs font-semibold rounded-lg shadow-sm transition-colors"
               >
                 Save Announcement
               </button>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* Section 3: Service Maintenance & System Health */}
+        {/* Section 3: Maintenance & Database */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-[#141721] border border-white/[0.06] rounded-xl p-5 shadow-sm flex flex-col justify-between">
+          <div className="bg-surface border border-border rounded-xl p-5 shadow-card flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[20px] text-[#fbbf24]">construction</span>
-                  <h3 className="text-[14px] font-bold text-white">Maintenance Mode</h3>
+                <div className="flex items-center gap-2.5">
+                  <div className="h-8 w-8 rounded-lg bg-warning-soft text-warning-fg flex items-center justify-center">
+                    <Wrench className="h-4 w-4" />
+                  </div>
+                  <h3 className="text-sm font-bold text-fg-primary font-headline">
+                    Maintenance Mode
+                  </h3>
                 </div>
-                <div
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={maintenanceMode}
+                  aria-label="Toggle Maintenance Mode"
                   onClick={() => setMaintenanceMode(!maintenanceMode)}
-                  className={`w-11 h-6 rounded-full relative cursor-pointer transition-colors ${
-                    maintenanceMode ? "bg-[#ef4444]" : "bg-white/[0.1]"
+                  className={`w-11 h-6 rounded-full relative transition-colors ${
+                    maintenanceMode ? "bg-danger" : "bg-muted"
                   }`}
                 >
-                  <div
-                    className={`absolute top-0.5 size-5 bg-white rounded-full transition-all shadow-md ${
-                      maintenanceMode ? "right-0.5" : "left-0.5"
+                  <span
+                    className={`absolute top-0.5 h-5 w-5 bg-white rounded-full shadow-sm transition-transform ${
+                      maintenanceMode ? "translate-x-5 left-0.5" : "left-0.5"
                     }`}
-                  ></div>
-                </div>
+                  />
+                </button>
               </div>
-              <p className="text-[11px] text-[#9ca3af] leading-relaxed">
+              <p className="text-xs text-fg-secondary leading-relaxed">
                 When enabled, student test submission is temporarily paused for backend updates while admin operations continue.
               </p>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-white/[0.04] flex items-center justify-between">
-              <span className="text-[10px] uppercase font-bold text-[#6b7280]">Current State</span>
-              <span className={`px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
-                maintenanceMode ? "bg-[#ef4444]/20 text-[#f87171] border border-[#ef4444]/30" : "bg-[#22c55e]/15 text-[#4ade80] border border-[#22c55e]/30"
-              }`}>
-                {maintenanceMode ? "Maintenance Active" : "Operational (Online)"}
+            <div className="mt-4 pt-3.5 border-t border-border flex items-center justify-between">
+              <span className="text-xs font-medium text-fg-muted">
+                Current State
               </span>
+              <Badge variant={maintenanceMode ? "danger" : "success"} dot>
+                {maintenanceMode ? "Maintenance Active" : "Operational (Online)"}
+              </Badge>
             </div>
           </div>
 
-          <div className="bg-[#141721] border border-white/[0.06] rounded-xl p-5 shadow-sm flex flex-col justify-between">
+          <div className="bg-surface border border-border rounded-xl p-5 shadow-card flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 mb-3">
-                <span className="material-symbols-outlined text-[20px] text-[#4ade80]">database</span>
-                <h3 className="text-[14px] font-bold text-white">Supabase PostgreSQL Connection</h3>
+              <div className="flex items-center gap-2.5 mb-3">
+                <div className="h-8 w-8 rounded-lg bg-success-soft text-success-fg flex items-center justify-center">
+                  <Database className="h-4 w-4" />
+                </div>
+                <h3 className="text-sm font-bold text-fg-primary font-headline">
+                  Supabase PostgreSQL Connection
+                </h3>
               </div>
-              <p className="text-[11px] text-[#9ca3af] leading-relaxed">
+              <p className="text-xs text-fg-secondary leading-relaxed">
                 Database synchronization is actively managed via Supabase with row-level security enabled.
               </p>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-white/[0.04] flex items-center justify-between">
-              <span className="text-[10px] uppercase font-bold text-[#6b7280]">Database Status</span>
-              <span className="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#0d9488]/20 text-[#5eead4] border border-[#0d9488]/40">
-                Connected & Ready
+            <div className="mt-4 pt-3.5 border-t border-border flex items-center justify-between">
+              <span className="text-xs font-medium text-fg-muted">
+                Database Status
               </span>
+              <Badge variant="success" dot>
+                Connected &amp; Ready
+              </Badge>
             </div>
           </div>
         </div>
 
         {/* Section 4: Editorial Team & Roles */}
-        <div className="bg-[#141721] border border-white/[0.06] rounded-xl p-5 shadow-sm">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <h3 className="text-[14px] font-bold text-white">Editorial Team & Role Permissions</h3>
-              <p className="text-[11px] text-[#6b7280]">Users authorized to create questions and publish model sets.</p>
-            </div>
+        <section className="bg-surface border border-border rounded-xl p-5 sm:p-6 shadow-card">
+          <div className="mb-4">
+            <h3 className="text-sm font-bold text-fg-primary font-headline">
+              Editorial Team &amp; Role Permissions
+            </h3>
+            <p className="text-xs text-fg-muted mt-0.5">
+              Users authorized to create questions and publish model sets.
+            </p>
           </div>
 
           <div className="flex flex-col gap-2.5">
             {[
-              { name: "Admin Lead", email: "admin@playloksewa.com", role: "Super Admin", access: "Full Control" },
-              { name: "Kharidar Exam Curator", email: "editor.curator@playloksewa.com", role: "Content Editor", access: "Create / Edit Sets" },
-              { name: "Question Reviewer", email: "reviewer.gk@playloksewa.com", role: "Content Reviewer", access: "Question Bank Only" },
+              {
+                name: "Admin Lead",
+                email: "admin@playloksewa.com",
+                role: "Super Admin",
+                access: "Full Control",
+              },
+              {
+                name: "Kharidar Exam Curator",
+                email: "editor.curator@playloksewa.com",
+                role: "Content Editor",
+                access: "Create / Edit Sets",
+              },
+              {
+                name: "Question Reviewer",
+                email: "reviewer.gk@playloksewa.com",
+                role: "Content Reviewer",
+                access: "Question Bank Only",
+              },
             ].map((staff) => (
               <div
                 key={staff.email}
-                className="flex items-center justify-between p-3 rounded-xl bg-[#10131a] border border-white/[0.04]"
+                className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-subtle/60 border border-border"
               >
                 <div className="flex items-center gap-3">
-                  <div className="size-8 rounded-lg bg-[#534AB7]/20 border border-[#534AB7]/40 text-[#c4b5fd] font-bold text-xs flex items-center justify-center">
+                  <div className="h-9 w-9 rounded-lg bg-brand-soft border border-brand/20 text-brand-fg font-bold text-xs flex items-center justify-center shrink-0">
                     {staff.name.charAt(0)}
                   </div>
                   <div>
-                    <p className="text-[12.5px] font-semibold text-white">{staff.name}</p>
-                    <p className="text-[10px] text-[#6b7280]">{staff.email}</p>
+                    <p className="text-sm font-semibold text-fg-primary">
+                      {staff.name}
+                    </p>
+                    <p className="text-xs text-fg-muted">{staff.email}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-[#534AB7]/15 border border-[#534AB7]/30 text-[#c4b5fd]">
-                    {staff.role}
-                  </span>
-                  <span className="text-[11px] text-[#9ca3af] hidden sm:block">
+                  <Badge variant="brand">{staff.role}</Badge>
+                  <span className="text-xs text-fg-secondary hidden sm:block">
                     {staff.access}
                   </span>
                 </div>
               </div>
             ))}
           </div>
-        </div>
+        </section>
       </div>
     </div>
   );

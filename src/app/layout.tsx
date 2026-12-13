@@ -4,8 +4,28 @@ import { ThemeProvider } from "@/components/ThemeContext";
 
 export const metadata: Metadata = {
   title: "Play Loksewa Admin Suite",
-  description: "Admin dashboard for Play Loksewa examination platform",
+  description: "Admin dashboard and mock exam platform for Play Loksewa",
 };
+
+const themeInitScript = `
+(function() {
+  try {
+    var saved = localStorage.getItem("app_theme");
+    var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var isDark = saved === "dark" || (saved === "system" && prefersDark);
+    var root = document.documentElement;
+    if (isDark) {
+      root.classList.add("dark");
+      root.classList.remove("light");
+      root.style.colorScheme = "dark";
+    } else {
+      root.classList.remove("dark");
+      root.classList.add("light");
+      root.style.colorScheme = "light";
+    }
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -13,18 +33,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className="dark">
+    <html lang="en" suppressHydrationWarning className="light">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <link
-          href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="transition-colors duration-200">
+      <body>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

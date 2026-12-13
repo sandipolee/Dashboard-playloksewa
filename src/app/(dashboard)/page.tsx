@@ -2,6 +2,23 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import {
+  ArrowRight,
+  BookOpenCheck,
+  CheckCircle2,
+  FileEdit,
+  FileSpreadsheet,
+  FolderKanban,
+  Gamepad2,
+  HelpCircle,
+  Loader2,
+  Pencil,
+  Play,
+  Plus,
+} from "lucide-react";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { Badge } from "@/components/ui/Badge";
+import { StatCard } from "@/components/ui/StatCard";
 
 interface ModelSetItem {
   id: string;
@@ -13,6 +30,15 @@ interface ModelSetItem {
   status: string;
   createdAt?: string;
 }
+
+const ACTIVITY_SERIES: Record<"7D" | "30D" | "1Y", number[]> = {
+  "7D": [62, 74, 68, 86, 79, 94, 88],
+  "30D": [
+    45, 60, 50, 75, 65, 85, 70, 90, 80, 95, 85, 90, 60, 70, 80, 65, 90, 100,
+    75, 85, 95, 80, 95, 70, 65, 80, 90, 100, 85, 90,
+  ],
+  "1Y": [52, 58, 64, 70, 74, 82, 79, 86, 91, 94, 89, 97],
+};
 
 export default function Dashboard() {
   const [sets, setSets] = useState<ModelSetItem[]>([]);
@@ -51,47 +77,50 @@ export default function Dashboard() {
   const totalSets = sets.length;
   const publishedSets = sets.filter((s) => s.status === "Published").length;
   const draftSets = sets.filter((s) => s.status === "Draft").length;
-  const totalQuestions = sets.reduce((sum, s) => sum + (s.questionsCount || 0), 0);
+  const totalQuestions = sets.reduce(
+    (sum, s) => sum + (s.questionsCount || 0),
+    0
+  );
+
+  const activityBars = ACTIVITY_SERIES[timeframe];
 
   return (
-    <div className="flex-1 flex flex-col overflow-hidden bg-[#0f1117]">
-      {/* Top Header Bar */}
-      <header className="h-14 border-b border-white/[0.08] bg-[#141721] flex items-center justify-between px-6 shrink-0 select-none">
-        <div className="flex items-center gap-3">
-          <h2 className="text-[13px] font-bold text-white tracking-wide">Overview Dashboard</h2>
-          <span className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#22c55e]/15 border border-[#22c55e]/30 text-[9.5px] font-bold text-[#4ade80] uppercase tracking-wider">
-            <span className="size-1.5 rounded-full bg-[#22c55e] animate-pulse"></span>
+    <div className="flex-1 flex flex-col overflow-hidden bg-canvas">
+      <PageHeader
+        title="Overview"
+        badge={
+          <Badge variant="success" dot>
             Supabase Live
-          </span>
-        </div>
+          </Badge>
+        }
+        actions={
+          <>
+            <Link
+              href="/practice"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-border bg-surface hover:bg-subtle text-fg-primary text-xs font-semibold shadow-card transition-colors"
+            >
+              <Gamepad2 className="h-4 w-4 text-brand-fg" />
+              Play Quiz
+            </Link>
+            <Link
+              href="/model-sets/create"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand hover:bg-brand-hover text-white text-xs font-semibold shadow-sm transition-all active:scale-[0.98]"
+            >
+              <Plus className="h-4 w-4" />
+              New Exam Set
+            </Link>
+          </>
+        }
+      />
 
-        <div className="flex items-center gap-2.5">
-          <Link
-            href="/practice"
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-[#534AB7]/20 hover:bg-[#534AB7]/30 border border-[#534AB7]/40 text-[#c4b5fd] text-[11px] font-bold uppercase tracking-wider rounded-xl transition-all"
-          >
-            <span className="material-symbols-outlined text-[15px]">sports_esports</span>
-            Play Quiz
-          </Link>
-          <Link
-            href="/model-sets/create"
-            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-gradient-to-r from-[#534AB7] to-[#6358d4] hover:from-[#6358d4] hover:to-[#756cf0] text-white text-[11px] font-bold uppercase tracking-wider rounded-xl shadow-md shadow-[#534AB7]/20 transition-all transform active:scale-95"
-          >
-            <span className="material-symbols-outlined text-[15px]">add</span>
-            New Set
-          </Link>
-        </div>
-      </header>
-
-      {/* Main Content Area */}
-      <div className="flex-1 overflow-y-auto custom-scrollbar p-6 max-w-7xl mx-auto w-full pb-16 space-y-6">
-        {/* Minimal Greeting Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-1 border-b border-white/[0.04]">
+      <div className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 max-w-7xl mx-auto w-full pb-16 space-y-6">
+        {/* Greeting Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-lg font-bold text-white font-headline">
+            <h2 className="text-xl font-bold text-fg-primary font-headline tracking-tight">
               Loksewa Management Console
-            </h1>
-            <p className="text-[11px] text-[#8c909f]">
+            </h2>
+            <p className="text-sm text-fg-secondary mt-0.5">
               Live database metrics, model examinations pipeline, and student activity summary.
             </p>
           </div>
@@ -99,176 +128,177 @@ export default function Dashboard() {
           <div className="flex items-center gap-2">
             <Link
               href="/model-sets"
-              className="flex items-center gap-1 px-3 py-1.5 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-[#d1d5db] text-[10.5px] font-semibold rounded-lg transition-all"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface hover:bg-subtle text-fg-secondary hover:text-fg-primary text-xs font-semibold shadow-card transition-colors"
             >
+              <FileSpreadsheet className="h-3.5 w-3.5" />
               Exam Sets ({totalSets})
             </Link>
             <Link
               href="/questions"
-              className="flex items-center gap-1 px-3 py-1.5 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-[#d1d5db] text-[10.5px] font-semibold rounded-lg transition-all"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface hover:bg-subtle text-fg-secondary hover:text-fg-primary text-xs font-semibold shadow-card transition-colors"
             >
-              Questions Bank
+              <BookOpenCheck className="h-3.5 w-3.5" />
+              Question Bank
             </Link>
           </div>
         </div>
 
-        {/* Live Database Stats Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div className="bg-[#141721] border border-white/[0.06] rounded-xl p-4 flex items-center justify-between shadow-sm">
-            <div>
-              <p className="text-[9.5px] font-bold uppercase tracking-[0.1em] text-[#6b7280] mb-1">
-                Total Model Sets
-              </p>
-              <p className="text-[22px] font-bold text-white font-headline leading-tight">
-                {loading ? "..." : totalSets}
-              </p>
-              <span className="text-[9.5px] text-[#4ade80] font-semibold mt-0.5 block">
-                {publishedSets} Active in Arena
-              </span>
-            </div>
-            <div className="size-10 rounded-xl bg-gradient-to-tr from-[#534AB7] to-[#7c75ff] text-white flex items-center justify-center shadow-sm">
-              <span className="material-symbols-outlined text-[19px]">assignment</span>
-            </div>
-          </div>
-
-          <div className="bg-[#141721] border border-white/[0.06] rounded-xl p-4 flex items-center justify-between shadow-sm">
-            <div>
-              <p className="text-[9.5px] font-bold uppercase tracking-[0.1em] text-[#6b7280] mb-1">
-                Total Questions
-              </p>
-              <p className="text-[22px] font-bold text-[#c4b5fd] font-headline leading-tight">
-                {loading ? "..." : totalQuestions}
-              </p>
-              <span className="text-[9.5px] text-[#6b7280] font-semibold mt-0.5 block">
-                Across all bundles
-              </span>
-            </div>
-            <div className="size-10 rounded-xl bg-gradient-to-tr from-[#3b82f6] to-[#60a5fa] text-white flex items-center justify-center shadow-sm">
-              <span className="material-symbols-outlined text-[19px]">quiz</span>
-            </div>
-          </div>
-
-          <div className="bg-[#141721] border border-white/[0.06] rounded-xl p-4 flex items-center justify-between shadow-sm">
-            <div>
-              <p className="text-[9.5px] font-bold uppercase tracking-[0.1em] text-[#6b7280] mb-1">
-                Subject Categories
-              </p>
-              <p className="text-[22px] font-bold text-[#4ade80] font-headline leading-tight">
-                {loading ? "..." : Math.max(categories.length, 1)}
-              </p>
-              <span className="text-[9.5px] text-[#6b7280] font-semibold mt-0.5 block">
-                In Database
-              </span>
-            </div>
-            <div className="size-10 rounded-xl bg-gradient-to-tr from-[#22c55e] to-[#4ade80] text-white flex items-center justify-center shadow-sm">
-              <span className="material-symbols-outlined text-[19px]">category</span>
-            </div>
-          </div>
-
-          <div className="bg-[#141721] border border-white/[0.06] rounded-xl p-4 flex items-center justify-between shadow-sm">
-            <div>
-              <p className="text-[9.5px] font-bold uppercase tracking-[0.1em] text-[#6b7280] mb-1">
-                Drafts In Pipeline
-              </p>
-              <p className="text-[22px] font-bold text-[#fbbf24] font-headline leading-tight">
-                {loading ? "..." : draftSets}
-              </p>
-              <span className="text-[9.5px] text-[#6b7280] font-semibold mt-0.5 block">
-                Pending publish
-              </span>
-            </div>
-            <div className="size-10 rounded-xl bg-gradient-to-tr from-[#d97706] to-[#fbbf24] text-white flex items-center justify-center shadow-sm">
-              <span className="material-symbols-outlined text-[19px]">edit_document</span>
-            </div>
-          </div>
+        {/* KPI Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <StatCard
+            label="Total Model Sets"
+            value={loading ? "—" : totalSets}
+            subtext={`${publishedSets} active in arena`}
+            tone="brand"
+            icon={<FileSpreadsheet className="h-5 w-5" />}
+          />
+          <StatCard
+            label="Total Questions"
+            value={loading ? "—" : totalQuestions}
+            subtext="Across all exam bundles"
+            tone="info"
+            icon={<HelpCircle className="h-5 w-5" />}
+          />
+          <StatCard
+            label="Subject Categories"
+            value={loading ? "—" : Math.max(categories.length, 1)}
+            subtext="Configured in database"
+            tone="success"
+            icon={<FolderKanban className="h-5 w-5" />}
+          />
+          <StatCard
+            label="Drafts in Pipeline"
+            value={loading ? "—" : draftSets}
+            subtext="Pending publication"
+            tone="warning"
+            icon={<FileEdit className="h-5 w-5" />}
+          />
         </div>
 
-        {/* Real Sets Table from Database */}
-        <div className="bg-[#141721] border border-white/[0.06] rounded-xl overflow-hidden shadow-sm">
-          <div className="px-5 py-3.5 flex items-center justify-between border-b border-white/[0.06]">
+        {/* Database Model Sets Table */}
+        <div className="bg-surface border border-border rounded-xl overflow-hidden shadow-card">
+          <div className="px-5 py-4 flex flex-wrap items-center justify-between gap-3 border-b border-border">
             <div>
-              <h3 className="text-[13px] font-bold text-white">Database Model Sets & Practice Bundles</h3>
-              <p className="text-[10.5px] text-[#6b7280]">Real examination sets configured in the system.</p>
+              <h3 className="text-sm font-bold text-fg-primary font-headline">
+                Database Model Sets &amp; Practice Bundles
+              </h3>
+              <p className="text-xs text-fg-muted mt-0.5">
+                Real examination sets configured in the system.
+              </p>
             </div>
             <Link
               href="/model-sets"
-              className="text-[11px] font-bold text-[#a78bfa] hover:text-white transition-colors"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-brand-fg hover:underline"
             >
-              View Full List →
+              View full list
+              <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
           {loading ? (
-            <div className="p-10 text-center">
-              <span className="material-symbols-outlined text-[28px] text-[#534AB7] animate-spin mb-2">
-                progress_activity
-              </span>
-              <p className="text-[11px] text-[#6b7280]">Loading live data from Supabase...</p>
+            <div className="p-12 text-center">
+              <Loader2 className="h-7 w-7 text-brand animate-spin mx-auto mb-2.5" />
+              <p className="text-xs text-fg-muted font-medium">
+                Loading live data from Supabase...
+              </p>
             </div>
           ) : sets.length === 0 ? (
-            <div className="p-10 text-center text-[#6b7280]">
-              <p className="text-[12px]">No model sets found in database. Create your first set now.</p>
+            <div className="p-12 text-center">
+              <div className="h-12 w-12 rounded-xl bg-brand-soft text-brand-fg flex items-center justify-center mx-auto mb-3">
+                <FileSpreadsheet className="h-6 w-6" />
+              </div>
+              <p className="text-sm font-semibold text-fg-primary">
+                No model sets found in database
+              </p>
+              <p className="text-xs text-fg-muted mt-1 mb-4">
+                Create your first exam bundle to start publishing mock tests.
+              </p>
               <Link
                 href="/model-sets/create"
-                className="inline-block mt-3 px-3 py-1.5 bg-[#534AB7] text-white text-[11px] font-bold rounded-lg"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand hover:bg-brand-hover text-white text-xs font-semibold rounded-lg transition-colors"
               >
-                + Create Set
+                <Plus className="h-4 w-4" />
+                Create Exam Set
               </Link>
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left">
+            <div className="overflow-x-auto custom-scrollbar">
+              <table className="w-full min-w-[640px] text-left">
                 <thead>
-                  <tr className="border-b border-white/[0.06] bg-[#10131a]">
-                    <th className="px-5 py-3 text-[9.5px] font-bold uppercase tracking-[0.1em] text-[#6b7280]">Set ID</th>
-                    <th className="px-5 py-3 text-[9.5px] font-bold uppercase tracking-[0.1em] text-[#6b7280]">Title & Category</th>
-                    <th className="px-5 py-3 text-[9.5px] font-bold uppercase tracking-[0.1em] text-[#6b7280]">Questions</th>
-                    <th className="px-5 py-3 text-[9.5px] font-bold uppercase tracking-[0.1em] text-[#6b7280]">Duration</th>
-                    <th className="px-5 py-3 text-[9.5px] font-bold uppercase tracking-[0.1em] text-[#6b7280]">Status</th>
-                    <th className="px-5 py-3 text-[9.5px] font-bold uppercase tracking-[0.1em] text-[#6b7280] text-right">Action</th>
+                  <tr className="border-b border-border bg-subtle/60">
+                    <th className="px-5 py-3 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                      Set ID
+                    </th>
+                    <th className="px-5 py-3 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                      Title &amp; Category
+                    </th>
+                    <th className="px-5 py-3 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                      Questions
+                    </th>
+                    <th className="px-5 py-3 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                      Duration
+                    </th>
+                    <th className="px-5 py-3 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                      Status
+                    </th>
+                    <th className="px-5 py-3 text-[11px] font-semibold uppercase tracking-wider text-fg-muted text-right">
+                      Action
+                    </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/[0.04]">
+                <tbody className="divide-y divide-border">
                   {sets.slice(0, 5).map((set) => (
-                    <tr key={set.id} className="hover:bg-white/[0.02] transition-colors">
-                      <td className="px-5 py-3 font-mono text-[11px] font-bold text-[#c4b5fd]">
-                        {set.setId}
-                      </td>
-                      <td className="px-5 py-3">
-                        <p className="text-[12.5px] font-semibold text-white">{set.title}</p>
-                        <span className="inline-block mt-0.5 px-2 py-0.5 rounded text-[9px] font-bold bg-[#534AB7]/15 text-[#a78bfa] border border-[#534AB7]/30">
-                          {set.category || "General"}
+                    <tr
+                      key={set.id}
+                      className="hover:bg-subtle/40 transition-colors"
+                    >
+                      <td className="px-5 py-3.5">
+                        <span className="inline-flex px-2 py-0.5 rounded-md bg-subtle border border-border font-mono text-xs font-semibold text-brand-fg">
+                          {set.setId}
                         </span>
                       </td>
-                      <td className="px-5 py-3 text-[12px] font-semibold text-[#d1d5db]">
+                      <td className="px-5 py-3.5">
+                        <p className="text-sm font-semibold text-fg-primary font-nepali leading-snug">
+                          {set.title}
+                        </p>
+                        <div className="mt-1">
+                          <Badge variant="brand">{set.category || "General"}</Badge>
+                        </div>
+                      </td>
+                      <td className="px-5 py-3.5 text-sm font-medium text-fg-primary tabular-nums">
                         {set.questionsCount || 0} items
                       </td>
-                      <td className="px-5 py-3 text-[12px] text-[#9ca3af]">
+                      <td className="px-5 py-3.5 text-sm text-fg-secondary tabular-nums">
                         {set.duration || 45} mins
                       </td>
-                      <td className="px-5 py-3">
-                        <span className={`px-2 py-0.5 rounded text-[9.5px] font-bold uppercase tracking-wider border ${
-                          set.status === "Published"
-                            ? "bg-[#22c55e]/15 border-[#22c55e]/30 text-[#4ade80]"
-                            : "bg-[#d97706]/15 border-[#d97706]/30 text-[#fbbf24]"
-                        }`}>
+                      <td className="px-5 py-3.5">
+                        <Badge
+                          variant={
+                            set.status === "Published" ? "success" : "warning"
+                          }
+                          dot
+                        >
                           {set.status}
-                        </span>
+                        </Badge>
                       </td>
-                      <td className="px-5 py-3 text-right">
-                        <div className="flex items-center justify-end gap-1.5">
+                      <td className="px-5 py-3.5 text-right">
+                        <div className="inline-flex items-center justify-end gap-1.5">
                           <Link
-                            href={`/quiz?setId=${encodeURIComponent(set.id)}&title=${encodeURIComponent(set.title)}`}
-                            className="px-2.5 py-1 rounded-lg bg-[#534AB7]/20 hover:bg-[#534AB7] text-[#c4b5fd] hover:text-white border border-[#534AB7]/40 text-[10.5px] font-bold transition-all"
+                            href={`/quiz?setId=${encodeURIComponent(
+                              set.id
+                            )}&title=${encodeURIComponent(set.title)}`}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-brand-soft hover:bg-brand text-brand-fg hover:text-white text-xs font-semibold transition-colors"
                           >
+                            <Play className="h-3 w-3" />
                             Play
                           </Link>
                           <Link
                             href={`/model-sets/create?id=${set.id}`}
-                            className="p-1 rounded-lg text-[#9ca3af] hover:text-white hover:bg-white/[0.06] transition-all"
+                            className="p-1.5 rounded-lg text-fg-muted hover:text-fg-primary hover:bg-subtle transition-colors"
                             title="Edit Set"
+                            aria-label="Edit Set"
                           >
-                            <span className="material-symbols-outlined text-[16px]">edit</span>
+                            <Pencil className="h-4 w-4" />
                           </Link>
                         </div>
                       </td>
@@ -280,26 +310,30 @@ export default function Dashboard() {
           )}
         </div>
 
-        {/* Activity & System Health Grid */}
+        {/* Activity & System Status Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           {/* Activity Chart */}
-          <div className="lg:col-span-2 bg-[#141721] border border-white/[0.06] rounded-xl p-4.5 shadow-sm">
-            <div className="flex items-center justify-between mb-3.5">
+          <div className="lg:col-span-2 bg-surface border border-border rounded-xl p-5 shadow-card flex flex-col justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
-                <h3 className="text-[13px] font-bold text-white mb-0.5">Platform Activity</h3>
-                <p className="text-[10.5px] text-[#6b7280]">Daily student tests and practice volume.</p>
+                <h3 className="text-sm font-bold text-fg-primary font-headline">
+                  Platform Activity
+                </h3>
+                <p className="text-xs text-fg-muted mt-0.5">
+                  Daily student tests and practice volume.
+                </p>
               </div>
 
-              <div className="flex items-center bg-[#10131a] p-0.5 rounded-lg border border-white/[0.06]">
+              <div className="flex items-center bg-subtle p-1 rounded-lg border border-border">
                 {(["7D", "30D", "1Y"] as const).map((t) => (
                   <button
                     key={t}
                     type="button"
                     onClick={() => setTimeframe(t)}
-                    className={`px-2.5 py-0.5 text-[9.5px] font-bold rounded transition-all ${
+                    className={`px-3 py-1 text-xs font-semibold rounded-md transition-all ${
                       timeframe === t
-                        ? "bg-[#534AB7] text-white shadow-sm"
-                        : "text-[#6b7280] hover:text-white"
+                        ? "bg-surface text-fg-primary shadow-card"
+                        : "text-fg-muted hover:text-fg-primary"
                     }`}
                   >
                     {t}
@@ -308,51 +342,57 @@ export default function Dashboard() {
               </div>
             </div>
 
-            <div className="h-[170px] flex items-end gap-[3px] px-1 pt-2">
-              {[45, 60, 50, 75, 65, 85, 70, 90, 80, 95, 85, 90, 60, 70, 80, 65, 90, 100, 75, 85, 95, 80, 95, 70, 65, 80, 90, 100, 85, 90].map((h, i) => (
-                <div key={i} className="flex-1 flex flex-col items-center gap-1 group/bar relative">
+            <div className="h-44 flex items-end gap-1.5 pt-4 border-b border-border pb-1">
+              {activityBars.map((h, i) => (
+                <div
+                  key={i}
+                  className="flex-1 h-full flex items-end group/bar relative"
+                >
                   <div
-                    className="w-full bg-[#534AB7]/25 hover:bg-[#7c75ff] rounded-t transition-all cursor-pointer"
+                    className="w-full bg-brand/25 hover:bg-brand rounded-t-md transition-colors cursor-pointer"
                     style={{ height: `${h}%` }}
-                  ></div>
+                  />
+                  <div className="absolute -top-7 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-surface border border-border shadow-dropdown text-[11px] font-semibold text-fg-primary opacity-0 group-hover/bar:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-10 tabular-nums">
+                    {h * 4} tests
+                  </div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Quick System Status */}
-          <div className="bg-[#141721] border border-white/[0.06] rounded-xl p-4.5 shadow-sm flex flex-col justify-between">
+          {/* System Node Status */}
+          <div className="bg-surface border border-border rounded-xl p-5 shadow-card flex flex-col justify-between">
             <div>
-              <h3 className="text-[13px] font-bold text-white mb-3">System Node Status</h3>
+              <h3 className="text-sm font-bold text-fg-primary font-headline mb-3.5">
+                System Node Status
+              </h3>
               <div className="flex flex-col gap-2.5">
-                <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#10131a] border border-white/[0.04]">
-                  <span className="text-[11px] text-[#9ca3af]">Supabase PostgreSQL</span>
-                  <span className="text-[10px] font-bold text-[#4ade80] flex items-center gap-1">
-                    <span className="size-1.5 rounded-full bg-[#22c55e]"></span>
-                    Operational
-                  </span>
-                </div>
-                <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#10131a] border border-white/[0.04]">
-                  <span className="text-[11px] text-[#9ca3af]">Next.js API Engine</span>
-                  <span className="text-[10px] font-bold text-[#4ade80] flex items-center gap-1">
-                    <span className="size-1.5 rounded-full bg-[#22c55e]"></span>
-                    Fast (Turbopack)
-                  </span>
-                </div>
-                <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#10131a] border border-white/[0.04]">
-                  <span className="text-[11px] text-[#9ca3af]">Auth / Security</span>
-                  <span className="text-[10px] font-bold text-[#4ade80] flex items-center gap-1">
-                    <span className="size-1.5 rounded-full bg-[#22c55e]"></span>
-                    RLS Active
-                  </span>
-                </div>
+                {[
+                  { name: "Supabase PostgreSQL", state: "Operational" },
+                  { name: "Next.js API Engine", state: "Fast (Turbopack)" },
+                  { name: "Auth & Security", state: "RLS Active" },
+                ].map((node) => (
+                  <div
+                    key={node.name}
+                    className="flex items-center justify-between p-3 rounded-lg bg-subtle/70 border border-border"
+                  >
+                    <span className="text-xs font-medium text-fg-secondary">
+                      {node.name}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-success-fg">
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      {node.state}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
 
             <Link
               href="/practice"
-              className="mt-4 w-full py-2 bg-gradient-to-r from-[#534AB7] to-[#6358d4] text-white text-[11px] font-bold uppercase tracking-wider rounded-xl transition-all text-center shadow-md shadow-[#534AB7]/20"
+              className="mt-5 w-full py-2.5 bg-brand hover:bg-brand-hover text-white text-xs font-semibold rounded-lg transition-colors text-center shadow-sm inline-flex items-center justify-center gap-1.5"
             >
+              <Gamepad2 className="h-4 w-4" />
               Open Practice Arena
             </Link>
           </div>

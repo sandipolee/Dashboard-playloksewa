@@ -1,8 +1,21 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
+import {
+  AlertCircle,
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Database,
+  GraduationCap,
+  Lock,
+  Mail,
+  ShieldCheck,
+} from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 export default function Login() {
   const router = useRouter();
@@ -10,7 +23,10 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [isSignUp, setIsSignUp] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState<{ text: string; type: "success" | "error" } | null>(null);
+  const [message, setMessage] = useState<{
+    text: string;
+    type: "success" | "error";
+  } | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -35,7 +51,10 @@ export default function Login() {
         if (error) {
           setMessage({ text: error.message, type: "error" });
         } else if (data.session) {
-          setMessage({ text: "Account created successfully! Redirecting...", type: "success" });
+          setMessage({
+            text: "Account created successfully! Redirecting...",
+            type: "success",
+          });
           setTimeout(() => {
             router.push("/");
             router.refresh();
@@ -64,7 +83,10 @@ export default function Login() {
           }
           setMessage({ text: msg, type: "error" });
         } else {
-          setMessage({ text: "Sign in successful! Redirecting...", type: "success" });
+          setMessage({
+            text: "Sign in successful! Redirecting...",
+            type: "success",
+          });
           setTimeout(() => {
             router.push("/");
             router.refresh();
@@ -73,62 +95,72 @@ export default function Login() {
       }
     } catch (err: unknown) {
       setLoading(false);
-      const message =
-        err instanceof Error ? err.message : "An unexpected error occurred. Please try again.";
-      setMessage({ text: message, type: "error" });
+      const errMessage =
+        err instanceof Error
+          ? err.message
+          : "An unexpected error occurred. Please try again.";
+      setMessage({ text: errMessage, type: "error" });
     }
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center relative overflow-hidden px-6 py-12 bg-[#0c0e14] text-white">
-      {/* Ambient Glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[350px] bg-[#534AB7]/15 blur-[140px] rounded-full pointer-events-none"></div>
-      <div className="absolute bottom-10 right-10 w-[300px] h-[300px] bg-[#0d9488]/10 blur-[120px] rounded-full pointer-events-none"></div>
+    <main className="min-h-screen flex flex-col justify-between relative overflow-hidden px-4 sm:px-6 py-6 bg-canvas text-fg-primary">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgb(var(--brand)/0.08),transparent_55%)] pointer-events-none" />
 
-      {/* Login Container */}
-      <div className="w-full max-w-md relative z-10">
-        <div className="bg-[#141722]/90 border border-white/[0.08] rounded-2xl p-8 md:p-10 shadow-2xl backdrop-blur-xl">
-          {/* Brand */}
-          <div className="flex flex-col items-center mb-8 text-center">
-            <div className="size-14 rounded-2xl bg-gradient-to-tr from-[#534AB7] to-[#7c75ff] flex items-center justify-center mb-4 shadow-xl shadow-[#534AB7]/30">
-              <span className="material-symbols-outlined text-white text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>
-                rocket_launch
-              </span>
+      {/* Top Utility Row */}
+      <div className="relative z-10 max-w-6xl w-full mx-auto flex items-center justify-between">
+        <Link
+          href="/landing"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface hover:bg-subtle text-xs font-semibold text-fg-secondary hover:text-fg-primary shadow-card transition-colors"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          Back to Home
+        </Link>
+        <ThemeToggle className="h-9 w-9 p-0" />
+      </div>
+
+      {/* Centered Card */}
+      <div className="w-full max-w-md mx-auto relative z-10 my-8">
+        <div className="bg-surface border border-border rounded-2xl p-7 sm:p-9 shadow-card">
+          <div className="flex flex-col items-center mb-7 text-center">
+            <div className="h-12 w-12 rounded-2xl bg-brand text-white flex items-center justify-center mb-4 shadow-sm">
+              <GraduationCap className="h-6 w-6" />
             </div>
-            <h1 className="text-2xl font-black tracking-tight text-white mb-1">
+            <h1 className="text-2xl font-extrabold tracking-tight text-fg-primary font-headline mb-1">
               Play Loksewa
             </h1>
-            <p className="text-[12px] text-[#9ca3af] font-medium tracking-wide">
-              Administrator & Editorial Console
+            <p className="text-xs text-fg-muted font-medium">
+              Administrator &amp; Editorial Console
             </p>
           </div>
 
-          {/* Alert Message */}
           {message && (
             <div
-              className={`mb-6 p-3 rounded-xl text-xs font-semibold flex items-center gap-2.5 border ${
+              className={`mb-5 p-3 rounded-xl text-xs font-semibold flex items-center gap-2.5 border ${
                 message.type === "success"
-                  ? "bg-[#0d9488]/20 border-[#0d9488] text-[#5eead4]"
-                  : "bg-[#ef4444]/20 border-[#ef4444] text-[#fca5a5]"
+                  ? "bg-success-soft border-success/30 text-success-fg"
+                  : "bg-danger-soft border-danger/30 text-danger-fg"
               }`}
             >
-              <span className="material-symbols-outlined text-[18px]">
-                {message.type === "success" ? "check_circle" : "error"}
-              </span>
+              {message.type === "success" ? (
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
+              ) : (
+                <AlertCircle className="h-4 w-4 shrink-0" />
+              )}
               <span>{message.text}</span>
             </div>
           )}
 
-          {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-[10px] font-bold tracking-widest text-[#9ca3af] uppercase ml-1" htmlFor="email">
+              <label
+                className="text-xs font-semibold text-fg-secondary block"
+                htmlFor="email"
+              >
                 Email Address
               </label>
               <div className="relative">
-                <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6b7280] text-[18px]">
-                  alternate_email
-                </span>
+                <Mail className="h-4 w-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-fg-muted" />
                 <input
                   id="email"
                   name="email"
@@ -137,19 +169,20 @@ export default function Login() {
                   placeholder="admin@playloksewa.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-[#10131a] border border-white/[0.08] focus:border-[#534AB7]/80 focus:ring-1 focus:ring-[#534AB7]/40 text-white placeholder:text-[#4b5262] focus:outline-none transition-all py-3 pl-11 pr-4 text-sm rounded-xl"
+                  className="w-full bg-surface border border-border-strong text-fg-primary placeholder:text-fg-muted transition-all py-2.5 pl-10 pr-4 text-sm rounded-xl"
                 />
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[10px] font-bold tracking-widest text-[#9ca3af] uppercase ml-1" htmlFor="password">
+              <label
+                className="text-xs font-semibold text-fg-secondary block"
+                htmlFor="password"
+              >
                 Password
               </label>
               <div className="relative">
-                <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6b7280] text-[18px]">
-                  lock
-                </span>
+                <Lock className="h-4 w-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-fg-muted" />
                 <input
                   id="password"
                   name="password"
@@ -158,60 +191,65 @@ export default function Login() {
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-[#10131a] border border-white/[0.08] focus:border-[#534AB7]/80 focus:ring-1 focus:ring-[#534AB7]/40 text-white placeholder:text-[#4b5262] focus:outline-none transition-all py-3 pl-11 pr-4 text-sm rounded-xl"
+                  className="w-full bg-surface border border-border-strong text-fg-primary placeholder:text-fg-muted transition-all py-2.5 pl-10 pr-4 text-sm rounded-xl"
                 />
               </div>
             </div>
 
-            <div className="pt-3">
+            <div className="pt-2">
               <button
                 disabled={loading}
                 type="submit"
-                className="w-full bg-gradient-to-r from-[#534AB7] to-[#6358d4] hover:from-[#6358d4] hover:to-[#756cf0] text-white font-bold py-3.5 rounded-xl shadow-lg shadow-[#534AB7]/30 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer text-sm uppercase tracking-wider"
+                className="w-full bg-brand hover:bg-brand-hover text-white font-semibold py-3 rounded-xl shadow-sm active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer text-sm"
               >
                 {loading ? (
                   <span>Authenticating...</span>
                 ) : (
                   <>
-                    <span>{isSignUp ? "Create Admin Account" : "Sign In to Dashboard"}</span>
-                    <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                    <span>
+                      {isSignUp
+                        ? "Create Admin Account"
+                        : "Sign In to Dashboard"}
+                    </span>
+                    <ArrowRight className="h-4 w-4" />
                   </>
                 )}
               </button>
             </div>
 
-            <div className="text-center pt-2">
+            <div className="text-center pt-1">
               <button
                 type="button"
                 onClick={() => {
                   setIsSignUp(!isSignUp);
                   setMessage(null);
                 }}
-                className="text-xs text-[#a78bfa] hover:text-white transition-colors"
+                className="text-xs font-medium text-brand-fg hover:underline"
               >
-                {isSignUp ? "Already have credentials? Sign In" : "Need an account? Register here"}
+                {isSignUp
+                  ? "Already have credentials? Sign In"
+                  : "Need an account? Register here"}
               </button>
             </div>
           </form>
 
-          {/* Footer Security Badges */}
-          <div className="mt-8 pt-6 border-t border-white/[0.06] flex items-center justify-center gap-4 text-[10px] uppercase tracking-wider text-[#6b7280] font-bold">
-            <span className="flex items-center gap-1">
-              <span className="material-symbols-outlined text-[14px] text-[#4ade80]">verified_user</span>
+          <div className="mt-7 pt-5 border-t border-border flex items-center justify-center gap-4 text-xs text-fg-muted font-medium">
+            <span className="flex items-center gap-1.5">
+              <ShieldCheck className="h-4 w-4 text-success-fg" />
               Supabase Auth
             </span>
             <span>•</span>
-            <span className="flex items-center gap-1">
-              <span className="material-symbols-outlined text-[14px] text-[#5eead4]">database</span>
+            <span className="flex items-center gap-1.5">
+              <Database className="h-4 w-4 text-brand-fg" />
               PostgreSQL
             </span>
           </div>
         </div>
-
-        <p className="text-center mt-6 text-[10px] text-[#4b5262] uppercase tracking-[0.2em]">
-          © {new Date().getFullYear()} Play Loksewa. All rights reserved.
-        </p>
       </div>
+
+      <p className="relative z-10 text-center text-xs text-fg-muted">
+        © {new Date().getFullYear()} Play Loksewa. All rights reserved.
+      </p>
     </main>
   );
 }

@@ -3,15 +3,29 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import {
+  BookOpenCheck,
+  CreditCard,
+  FileSpreadsheet,
+  Gamepad2,
+  GraduationCap,
+  LayoutDashboard,
+  LogOut,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Settings,
+  Users,
+  X,
+} from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { useSidebar } from "./SidebarContext";
-import { useTheme } from "./ThemeContext";
+import { ThemeToggle } from "./ui/ThemeToggle";
 
 export default function Sidebar() {
   const pathname = usePathname();
   const router = useRouter();
-  const { isCollapsed, toggleSidebar, isMobileOpen, closeMobileSidebar } = useSidebar();
-  const { theme, resolvedTheme, toggleTheme } = useTheme();
+  const { isCollapsed, toggleSidebar, isMobileOpen, closeMobileSidebar } =
+    useSidebar();
   const [userEmail, setUserEmail] = useState<string | null>(null);
 
   useEffect(() => {
@@ -40,104 +54,127 @@ export default function Sidebar() {
 
   const sections = [
     {
-      title: "LEARN & PLAY",
+      title: "Learn & Play",
       items: [
-        { name: "Practice & Mock Tests", icon: "sports_esports", path: "/practice" },
+        {
+          name: "Practice & Mock Tests",
+          icon: Gamepad2,
+          path: "/practice",
+        },
       ],
     },
     {
-      title: "ADMIN CONTENT",
+      title: "Content",
       items: [
-        { name: "Overview", icon: "grid_view", path: "/" },
-        { name: "Exam Sets", icon: "assignment", path: "/model-sets" },
-        { name: "Question Bank", icon: "quiz", path: "/questions" },
+        { name: "Overview", icon: LayoutDashboard, path: "/" },
+        { name: "Exam Sets", icon: FileSpreadsheet, path: "/model-sets" },
+        { name: "Question Bank", icon: BookOpenCheck, path: "/questions" },
       ],
     },
     {
-      title: "PEOPLE & REVENUE",
+      title: "People & Billing",
       items: [
-        { name: "Candidates", icon: "group", path: "/users" },
-        { name: "Subscriptions", icon: "credit_card", path: "/revenue" },
+        { name: "Candidates", icon: Users, path: "/users" },
+        { name: "Subscriptions", icon: CreditCard, path: "/revenue" },
       ],
     },
     {
-      title: "SYSTEM",
-      items: [
-        { name: "Settings", icon: "settings", path: "/settings" },
-      ],
+      title: "System",
+      items: [{ name: "Settings", icon: Settings, path: "/settings" }],
     },
   ];
 
   const userInitial = userEmail ? userEmail.charAt(0).toUpperCase() : "A";
   const userDisplayName = userEmail ? userEmail.split("@")[0] : "Admin";
+  const showExpanded = !isCollapsed || isMobileOpen;
 
   return (
     <aside
-      className={`fixed left-0 top-0 h-screen bg-[#11141d] border-r border-white/[0.08] flex flex-col z-40 select-none transition-all duration-300 ease-in-out ${
-        isMobileOpen ? "translate-x-0 w-[260px] shadow-2xl" : "-translate-x-full md:translate-x-0"
-      } ${isCollapsed ? "md:w-[68px]" : "md:w-[230px]"}`}
+      className={`fixed left-0 top-0 h-screen bg-surface border-r border-border flex flex-col z-40 select-none transition-all duration-300 ease-in-out ${
+        isMobileOpen
+          ? "translate-x-0 w-[272px] shadow-2xl"
+          : "-translate-x-full md:translate-x-0"
+      } ${isCollapsed ? "md:w-[72px]" : "md:w-[248px]"}`}
     >
-      {/* Header / Brand */}
-      <div className="h-14 flex items-center justify-between px-3.5 border-b border-white/[0.06] shrink-0">
-        <Link href="/" className="flex items-center gap-3 overflow-hidden" onClick={closeMobileSidebar}>
-          <div className="size-8 rounded-xl bg-gradient-to-tr from-[#534AB7] to-[#7c75ff] flex items-center justify-center shadow-md shadow-[#534AB7]/30 shrink-0">
-            <span className="material-symbols-outlined text-white text-[16px]" style={{ fontVariationSettings: "'FILL' 1" }}>
-              rocket_launch
-            </span>
+      {/* Brand Header */}
+      <div
+        className={`h-16 flex items-center border-b border-border shrink-0 ${
+          showExpanded ? "justify-between px-4" : "justify-center px-2"
+        }`}
+      >
+        <Link
+          href="/"
+          className="flex items-center gap-3 overflow-hidden"
+          onClick={closeMobileSidebar}
+        >
+          <div className="h-9 w-9 rounded-xl bg-brand text-white flex items-center justify-center shadow-sm shrink-0">
+            <GraduationCap className="h-5 w-5" />
           </div>
-          {(!isCollapsed || isMobileOpen) && (
-            <div className="min-w-0 transition-opacity duration-200">
-              <h1 className="text-[13px] font-bold text-white leading-tight tracking-tight truncate">
+          {showExpanded && (
+            <div className="min-w-0">
+              <p className="text-sm font-bold text-fg-primary font-headline leading-tight tracking-tight truncate">
                 Play Loksewa
-              </h1>
-              <p className="text-[9px] text-[#6b7280] font-medium tracking-wide">
-                Admin & Arena
+              </p>
+              <p className="text-[11px] text-fg-muted font-medium truncate">
+                Admin &amp; Arena
               </p>
             </div>
           )}
         </Link>
 
-        {/* Desktop Collapse / Mobile Close Toggle Button */}
-        <div className="flex items-center gap-1">
-          {/* Mobile Close */}
-          <button
-            type="button"
-            onClick={closeMobileSidebar}
-            className="md:hidden size-7 rounded-lg bg-white/[0.04] text-[#9ca3af] hover:text-white flex items-center justify-center border border-white/[0.06]"
-            title="Close Sidebar"
-          >
-            <span className="material-symbols-outlined text-[16px]">close</span>
-          </button>
+        {showExpanded && (
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={closeMobileSidebar}
+              className="md:hidden h-8 w-8 rounded-lg bg-subtle text-fg-secondary hover:text-fg-primary flex items-center justify-center border border-border transition-colors"
+              title="Close Sidebar"
+              aria-label="Close Sidebar"
+            >
+              <X className="h-4 w-4" />
+            </button>
 
-          {/* Desktop Collapse */}
-          <button
-            type="button"
-            onClick={toggleSidebar}
-            className={`hidden md:flex size-7 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-[#9ca3af] hover:text-white items-center justify-center transition-all border border-white/[0.06] shrink-0 ${
-              isCollapsed ? "mx-auto" : ""
-            }`}
-            title={isCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
-          >
-            <span className="material-symbols-outlined text-[16px]">
-              {isCollapsed ? "chevron_right" : "chevron_left"}
-            </span>
-          </button>
-        </div>
+            <button
+              type="button"
+              onClick={toggleSidebar}
+              className="hidden md:flex h-8 w-8 rounded-lg bg-subtle hover:bg-muted/70 text-fg-secondary hover:text-fg-primary items-center justify-center transition-colors border border-border shrink-0"
+              title="Collapse Sidebar"
+              aria-label="Collapse Sidebar"
+            >
+              <PanelLeftClose className="h-4 w-4" />
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Navigation Links */}
-      <nav className="flex-1 overflow-y-auto custom-scrollbar py-3.5 px-2.5 flex flex-col gap-5">
+      <nav className="flex-1 overflow-y-auto overflow-x-hidden custom-scrollbar py-4 px-3 flex flex-col gap-5">
+        {!showExpanded && (
+          <div className="hidden md:flex flex-col items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleSidebar}
+              className="h-9 w-9 rounded-lg bg-subtle hover:bg-muted/70 text-fg-secondary hover:text-fg-primary flex items-center justify-center transition-colors border border-border"
+              title="Expand Sidebar"
+              aria-label="Expand Sidebar"
+            >
+              <PanelLeftOpen className="h-4 w-4" />
+            </button>
+            <div className="h-px w-8 bg-border" />
+          </div>
+        )}
         {sections.map((section) => (
           <div key={section.title} className="flex flex-col gap-1">
-            {!isCollapsed || isMobileOpen ? (
-              <h3 className="px-3 text-[9px] font-bold uppercase tracking-[0.12em] text-[#6b7280]/60 mb-0.5">
+            {showExpanded ? (
+              <h3 className="px-3 text-[11px] font-semibold uppercase tracking-wider text-fg-muted mb-1">
                 {section.title}
               </h3>
             ) : (
-              <div className="h-[1px] bg-white/[0.04] my-1 mx-2" />
+              <div className="h-px bg-border my-1.5 mx-2" />
             )}
 
             {section.items.map((item) => {
+              const Icon = item.icon;
               const isActive =
                 item.path === "/"
                   ? pathname === "/"
@@ -148,30 +185,30 @@ export default function Sidebar() {
                   key={item.name}
                   href={item.path}
                   onClick={closeMobileSidebar}
-                  className={`group relative flex items-center gap-3 px-3 py-2 rounded-xl text-[12px] font-semibold transition-all ${
+                  className={`group relative flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] transition-all ${
                     isActive
-                      ? "bg-[#534AB7]/20 text-[#c4b5fd] shadow-sm shadow-[#534AB7]/10 border border-[#534AB7]/40"
-                      : "text-[#9ca3af] hover:text-white hover:bg-white/[0.05]"
+                      ? "bg-brand-soft text-brand-fg font-semibold"
+                      : "text-fg-secondary font-medium hover:text-fg-primary hover:bg-subtle"
                   } ${isCollapsed && !isMobileOpen ? "justify-center px-0" : ""}`}
                 >
-                  {isActive && (!isCollapsed || isMobileOpen) && (
-                    <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-[#7c75ff] rounded-r-full"></span>
+                  {isActive && showExpanded && (
+                    <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 bg-brand rounded-r-full" />
                   )}
 
-                  <span
-                    className={`material-symbols-outlined text-[18px] shrink-0 transition-transform group-hover:scale-110 ${
-                      isActive ? "text-[#a78bfa]" : "text-[#8c909f] group-hover:text-white"
+                  <Icon
+                    className={`h-[18px] w-[18px] shrink-0 transition-colors ${
+                      isActive
+                        ? "text-brand-fg"
+                        : "text-fg-muted group-hover:text-fg-primary"
                     }`}
-                    style={isActive ? { fontVariationSettings: "'FILL' 1" } : {}}
-                  >
-                    {item.icon}
-                  </span>
+                  />
 
-                  {(!isCollapsed || isMobileOpen) && <span className="truncate">{item.name}</span>}
+                  {showExpanded && (
+                    <span className="truncate">{item.name}</span>
+                  )}
 
-                  {/* Tooltip in Collapsed Mode (Desktop only) */}
                   {isCollapsed && !isMobileOpen && (
-                    <div className="hidden md:block absolute left-full ml-3 px-2.5 py-1.5 bg-[#1a1e2b] text-white text-[11px] font-semibold rounded-lg shadow-xl border border-white/[0.1] opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 whitespace-nowrap">
+                    <div className="hidden md:block absolute left-full ml-3 px-2.5 py-1.5 bg-surface text-fg-primary text-xs font-semibold rounded-lg shadow-dropdown border border-border opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 whitespace-nowrap">
                       {item.name}
                     </div>
                   )}
@@ -182,46 +219,41 @@ export default function Sidebar() {
         ))}
       </nav>
 
-      {/* User & Theme Footer */}
-      <div className="p-3 border-t border-white/[0.06] bg-[#0d0f15] shrink-0">
-        <div className={`flex items-center gap-2 ${isCollapsed && !isMobileOpen ? "justify-center" : "justify-between"}`}>
+      {/* Account & Theme Footer */}
+      <div className="p-3 border-t border-border bg-subtle/60 shrink-0">
+        <div
+          className={`flex items-center gap-2.5 ${
+            isCollapsed && !isMobileOpen ? "flex-col justify-center" : "justify-between"
+          }`}
+        >
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="size-7 rounded-lg bg-gradient-to-tr from-[#534AB7] to-[#7c75ff] text-white font-bold text-xs flex items-center justify-center shadow-sm shrink-0">
+            <div className="h-8 w-8 rounded-lg bg-brand text-white font-bold text-xs flex items-center justify-center shadow-sm shrink-0">
               {userInitial}
             </div>
-            {(!isCollapsed || isMobileOpen) && (
+            {showExpanded && (
               <div className="min-w-0">
-                <p className="text-[11.5px] font-semibold text-white truncate leading-tight">
+                <p className="text-xs font-semibold text-fg-primary truncate leading-tight">
                   {userDisplayName}
                 </p>
-                <p className="text-[8.5px] text-[#6b7280] truncate">
+                <p className="text-[11px] text-fg-muted truncate">
                   {userEmail || "Active Session"}
                 </p>
               </div>
             )}
           </div>
 
-          <div className="flex items-center gap-1">
-            {/* Quick Theme Switcher */}
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="p-1 rounded-lg text-[#9ca3af] hover:text-white hover:bg-white/[0.06] transition-colors"
-              title={`Current Theme: ${theme}. Click to switch.`}
-            >
-              <span className="material-symbols-outlined text-[17px]">
-                {resolvedTheme === "dark" ? "light_mode" : "dark_mode"}
-              </span>
-            </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <ThemeToggle className="h-8 w-8 p-0" />
 
-            {(!isCollapsed || isMobileOpen) && (
+            {showExpanded && (
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="p-1 rounded-lg text-[#6b7280] hover:text-[#ef4444] hover:bg-[#ef4444]/10 transition-colors shrink-0"
+                className="h-8 w-8 rounded-lg border border-border bg-surface text-fg-muted hover:text-danger-fg hover:bg-danger-soft hover:border-danger/20 flex items-center justify-center transition-colors shrink-0"
                 title="Sign Out"
+                aria-label="Sign Out"
               >
-                <span className="material-symbols-outlined text-[17px]">logout</span>
+                <LogOut className="h-4 w-4" />
               </button>
             )}
           </div>

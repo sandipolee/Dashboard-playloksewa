@@ -1,7 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import {
+  Award,
+  Download,
+  MoreVertical,
+  Search,
+  TrendingUp,
+  UserCheck,
+  Users,
+} from "lucide-react";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { StatCard } from "@/components/ui/StatCard";
+import { Badge } from "@/components/ui/Badge";
 
 interface UserItem {
   id: string;
@@ -19,12 +30,66 @@ export default function UserManagement() {
   const [roleFilter, setRoleFilter] = useState<string>("All");
 
   const sampleUsers: UserItem[] = [
-    { id: "USR-101", name: "Aayush Pokharel", email: "aayush.pokharel@gmail.com", role: "Premium", examsTaken: 34, avgScore: "84.2%", status: "Active", joinedAt: "Jan 12, 2024" },
-    { id: "USR-102", name: "Suman Shrestha", email: "suman.shrestha@outlook.com", role: "Student", examsTaken: 12, avgScore: "62.5%", status: "Active", joinedAt: "Feb 04, 2024" },
-    { id: "USR-103", name: "Pooja Adhikari", email: "pooja.adhikari@yahoo.com", role: "Premium", examsTaken: 48, avgScore: "91.0%", status: "Active", joinedAt: "Dec 18, 2023" },
-    { id: "USR-104", name: "Bikash Thapa", email: "bikash.thapa@gmail.com", role: "Student", examsTaken: 8, avgScore: "55.0%", status: "Inactive", joinedAt: "Mar 01, 2024" },
-    { id: "USR-105", name: "Kritika Neupane", email: "kritika.neupane@gmail.com", role: "Editor", examsTaken: 22, avgScore: "88.4%", status: "Active", joinedAt: "Nov 15, 2023" },
-    { id: "USR-106", name: "Rabin Karki", email: "rabin.karki@hotmail.com", role: "Student", examsTaken: 5, avgScore: "49.0%", status: "Active", joinedAt: "Apr 10, 2024" },
+    {
+      id: "USR-101",
+      name: "Aayush Pokharel",
+      email: "aayush.pokharel@gmail.com",
+      role: "Premium",
+      examsTaken: 34,
+      avgScore: "84.2%",
+      status: "Active",
+      joinedAt: "Jan 12, 2024",
+    },
+    {
+      id: "USR-102",
+      name: "Suman Shrestha",
+      email: "suman.shrestha@outlook.com",
+      role: "Student",
+      examsTaken: 12,
+      avgScore: "62.5%",
+      status: "Active",
+      joinedAt: "Feb 04, 2024",
+    },
+    {
+      id: "USR-103",
+      name: "Pooja Adhikari",
+      email: "pooja.adhikari@yahoo.com",
+      role: "Premium",
+      examsTaken: 48,
+      avgScore: "91.0%",
+      status: "Active",
+      joinedAt: "Dec 18, 2023",
+    },
+    {
+      id: "USR-104",
+      name: "Bikash Thapa",
+      email: "bikash.thapa@gmail.com",
+      role: "Student",
+      examsTaken: 8,
+      avgScore: "55.0%",
+      status: "Inactive",
+      joinedAt: "Mar 01, 2024",
+    },
+    {
+      id: "USR-105",
+      name: "Kritika Neupane",
+      email: "kritika.neupane@gmail.com",
+      role: "Editor",
+      examsTaken: 22,
+      avgScore: "88.4%",
+      status: "Active",
+      joinedAt: "Nov 15, 2023",
+    },
+    {
+      id: "USR-106",
+      name: "Rabin Karki",
+      email: "rabin.karki@hotmail.com",
+      role: "Student",
+      examsTaken: 5,
+      avgScore: "49.0%",
+      status: "Active",
+      joinedAt: "Apr 10, 2024",
+    },
   ];
 
   const filteredUsers = sampleUsers.filter((u) => {
@@ -39,78 +104,76 @@ export default function UserManagement() {
   });
 
   return (
-    <div className="flex-1 flex flex-col overflow-hidden bg-[#0f1117]">
-      {/* Top Header Bar */}
-      <header className="h-16 border-b border-white/[0.08] bg-[#141721] flex items-center justify-between px-6 shrink-0 select-none">
-        <div className="flex items-center gap-2.5">
-          <Link href="/" className="text-[12px] font-semibold text-[#6b7280] hover:text-white transition-colors">
-            Dashboard
-          </Link>
-          <span className="text-[#3f4451] text-[12px]">/</span>
-          <h2 className="text-[13px] font-bold text-white tracking-wide">Candidate & User Management</h2>
-        </div>
-
-        <div className="flex items-center gap-3">
+    <div className="flex-1 flex flex-col overflow-hidden bg-canvas">
+      <PageHeader
+        title="Candidate & User Management"
+        breadcrumb={[
+          { label: "Dashboard", href: "/" },
+          { label: "Candidates" },
+        ]}
+        actions={
           <button
             type="button"
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] text-[#9ca3af] hover:text-white text-[11px] font-semibold transition-all"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-border bg-surface hover:bg-subtle text-fg-primary text-xs font-semibold shadow-card transition-colors"
           >
-            <span className="material-symbols-outlined text-[16px]">download</span>
+            <Download className="h-3.5 w-3.5" />
             Export CSV
           </button>
-        </div>
-      </header>
+        }
+      />
 
-      {/* Main Content Area */}
-      <div className="flex-1 overflow-y-auto custom-scrollbar p-6 max-w-7xl mx-auto w-full pb-16">
-        {/* Bento Stat Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          {[
-            { label: "TOTAL CANDIDATES", value: "14,820", icon: "group", color: "from-[#534AB7] to-[#7c75ff]" },
-            { label: "PREMIUM SUBSCRIBERS", value: "3,410", icon: "workspace_premium", color: "from-[#d97706] to-[#fbbf24]" },
-            { label: "DAILY ACTIVE USERS", value: "1,240", icon: "person_check", color: "from-[#22c55e] to-[#4ade80]" },
-            { label: "AVG PASS RATE", value: "78.4%", icon: "trending_up", color: "from-[#3b82f6] to-[#60a5fa]" },
-          ].map((stat) => (
-            <div
-              key={stat.label}
-              className="bg-[#141721] border border-white/[0.06] rounded-xl p-4 flex items-center justify-between shadow-sm"
-            >
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#6b7280] mb-1">{stat.label}</p>
-                <p className="text-[24px] font-bold text-white font-headline leading-tight">{stat.value}</p>
-              </div>
-              <div className={`size-10 rounded-xl bg-gradient-to-tr ${stat.color} flex items-center justify-center text-white shadow-sm`}>
-                <span className="material-symbols-outlined text-[20px]">{stat.icon}</span>
-              </div>
-            </div>
-          ))}
+      <div className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 max-w-7xl mx-auto w-full pb-16 space-y-6">
+        {/* Stat Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <StatCard
+            label="Total Candidates"
+            value="14,820"
+            tone="brand"
+            icon={<Users className="h-5 w-5" />}
+          />
+          <StatCard
+            label="Premium Subscribers"
+            value="3,410"
+            tone="warning"
+            icon={<Award className="h-5 w-5" />}
+          />
+          <StatCard
+            label="Daily Active Users"
+            value="1,240"
+            tone="success"
+            icon={<UserCheck className="h-5 w-5" />}
+          />
+          <StatCard
+            label="Avg Pass Rate"
+            value="78.4%"
+            tone="info"
+            icon={<TrendingUp className="h-5 w-5" />}
+          />
         </div>
 
-        {/* Search & Filter Bar */}
-        <div className="bg-[#141721] border border-white/[0.06] rounded-xl p-4 mb-6 flex flex-wrap items-center justify-between gap-4 shadow-sm">
-          <div className="relative flex-1 min-w-[260px] max-w-md">
-            <span className="material-symbols-outlined text-[18px] text-[#6b7280] absolute left-3.5 top-1/2 -translate-y-1/2">
-              search
-            </span>
+        {/* Search & Filter */}
+        <div className="bg-surface border border-border rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-card">
+          <div className="relative flex-1 min-w-[240px] max-w-md">
+            <Search className="h-4 w-4 text-fg-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Search candidate by name, email, or user ID..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-[#10131a] border border-white/[0.08] focus:border-[#534AB7]/70 focus:ring-1 focus:ring-[#534AB7]/30 rounded-xl pl-10 pr-4 py-2 text-[12.5px] text-white placeholder:text-[#4b5262] focus:outline-none transition-all"
+              className="w-full bg-surface border border-border-strong rounded-lg pl-10 pr-4 py-2 text-sm text-fg-primary placeholder:text-fg-muted transition-all"
             />
           </div>
 
-          <div className="flex items-center gap-2 bg-[#10131a] p-1 rounded-xl border border-white/[0.06]">
+          <div className="flex items-center gap-1 bg-subtle p-1 rounded-lg border border-border">
             {(["All", "Premium", "Student", "Editor"] as const).map((r) => (
               <button
                 key={r}
                 type="button"
                 onClick={() => setRoleFilter(r)}
-                className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-all ${
+                className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
                   roleFilter === r
-                    ? "bg-[#534AB7] text-white shadow-sm"
-                    : "text-[#6b7280] hover:text-white"
+                    ? "bg-surface text-fg-primary shadow-card"
+                    : "text-fg-muted hover:text-fg-primary"
                 }`}
               >
                 {r}
@@ -120,67 +183,85 @@ export default function UserManagement() {
         </div>
 
         {/* Users Table */}
-        <div className="bg-[#141721] border border-white/[0.06] rounded-xl overflow-hidden shadow-sm">
+        <div className="bg-surface border border-border rounded-xl overflow-hidden shadow-card">
           <div className="overflow-x-auto custom-scrollbar">
-            <table className="w-full min-w-[650px] text-left">
+            <table className="w-full min-w-[680px] text-left">
               <thead>
-                <tr className="border-b border-white/[0.06] bg-[#10131a]">
-                  <th className="px-5 py-3.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#6b7280]">Candidate</th>
-                  <th className="px-5 py-3.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#6b7280]">Membership</th>
-                  <th className="px-5 py-3.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#6b7280]">Exams Taken</th>
-                  <th className="px-5 py-3.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#6b7280]">Avg Score</th>
-                  <th className="px-5 py-3.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#6b7280]">Joined Date</th>
-                  <th className="px-5 py-3.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#6b7280] text-right">Actions</th>
+                <tr className="border-b border-border bg-subtle/60">
+                  <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                    Candidate
+                  </th>
+                  <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                    Membership
+                  </th>
+                  <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                    Exams Taken
+                  </th>
+                  <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                    Avg Score
+                  </th>
+                  <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                    Joined Date
+                  </th>
+                  <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted text-right">
+                    Actions
+                  </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.04]">
+              <tbody className="divide-y divide-border">
                 {filteredUsers.map((user) => {
-                  const roleColor =
+                  const roleVariant =
                     user.role === "Premium"
-                      ? "text-[#fbbf24] bg-[#d97706]/15 border-[#d97706]/30"
+                      ? "warning"
                       : user.role === "Editor"
-                      ? "text-[#c4b5fd] bg-[#534AB7]/15 border-[#534AB7]/30"
-                      : "text-[#9ca3af] bg-white/[0.04] border-white/[0.06]";
+                      ? "brand"
+                      : "neutral";
 
                   return (
-                    <tr key={user.id} className="hover:bg-white/[0.02] transition-colors group">
+                    <tr
+                      key={user.id}
+                      className="hover:bg-subtle/40 transition-colors"
+                    >
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="size-8 rounded-xl bg-gradient-to-tr from-[#534AB7] to-[#7c75ff] text-white font-bold text-xs flex items-center justify-center shadow-sm shrink-0">
+                          <div className="h-9 w-9 rounded-full bg-brand-soft border border-brand/20 text-brand-fg font-bold text-xs flex items-center justify-center shrink-0">
                             {user.name.charAt(0)}
                           </div>
                           <div>
-                            <p className="text-[13px] font-semibold text-white leading-tight">{user.name}</p>
-                            <p className="text-[11px] text-[#6b7280] mt-0.5">{user.email}</p>
+                            <p className="text-sm font-semibold text-fg-primary leading-tight">
+                              {user.name}
+                            </p>
+                            <p className="text-xs text-fg-muted mt-0.5">
+                              {user.email}
+                            </p>
                           </div>
                         </div>
                       </td>
 
                       <td className="px-5 py-4">
-                        <span className={`px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider border ${roleColor}`}>
-                          {user.role}
-                        </span>
+                        <Badge variant={roleVariant}>{user.role}</Badge>
                       </td>
 
-                      <td className="px-5 py-4 text-[12px] font-semibold text-white">
+                      <td className="px-5 py-4 text-sm font-medium text-fg-primary tabular-nums">
                         {user.examsTaken} tests
                       </td>
 
-                      <td className="px-5 py-4 text-[12px] font-bold text-[#4ade80]">
+                      <td className="px-5 py-4 text-sm font-bold text-success-fg tabular-nums">
                         {user.avgScore}
                       </td>
 
-                      <td className="px-5 py-4 text-[11px] text-[#6b7280]">
+                      <td className="px-5 py-4 text-xs text-fg-muted">
                         {user.joinedAt}
                       </td>
 
                       <td className="px-5 py-4 text-right">
                         <button
                           type="button"
-                          className="p-1.5 rounded-lg text-[#9ca3af] hover:text-white hover:bg-white/[0.08] transition-all"
+                          className="p-2 rounded-lg text-fg-muted hover:text-fg-primary hover:bg-subtle transition-colors"
                           title="View Profile"
+                          aria-label="View Profile"
                         >
-                          <span className="material-symbols-outlined text-[17px]">more_vert</span>
+                          <MoreVertical className="h-4 w-4" />
                         </button>
                       </td>
                     </tr>

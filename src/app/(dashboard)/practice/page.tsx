@@ -2,6 +2,29 @@
 
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
+import {
+  Award,
+  BookOpen,
+  Brain,
+  ClipboardCheck,
+  Clock,
+  Cpu,
+  Globe,
+  GraduationCap,
+  HelpCircle,
+  Landmark,
+  Loader2,
+  Mountain,
+  Play,
+  PlayCircle,
+  Scale,
+  Search,
+  TrendingUp,
+  Zap,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { Badge } from "@/components/ui/Badge";
 
 interface ModelSetItem {
   id: string;
@@ -14,6 +37,13 @@ interface ModelSetItem {
   negativeMark?: number;
   status: string;
   premium?: boolean;
+}
+
+interface DefaultCategory {
+  name: string;
+  icon: LucideIcon;
+  count: string;
+  tint: string;
 }
 
 export default function PracticeHomePage() {
@@ -58,15 +88,55 @@ export default function PracticeHomePage() {
     fetchData();
   }, []);
 
-  const defaultCategories = [
-    { name: "General Knowledge", icon: "public", count: "2.4k Qs", color: "from-[#3b82f6] to-[#60a5fa]" },
-    { name: "IQ & Logical Reasoning", icon: "psychology", count: "1.8k Qs", color: "from-[#8b5cf6] to-[#a78bfa]" },
-    { name: "Constitution & Law", icon: "gavel", count: "1.2k Qs", color: "from-[#0d9488] to-[#2dd4bf]" },
-    { name: "Geography & Environment", icon: "terrain", count: "1.1k Qs", color: "from-[#22c55e] to-[#4ade80]" },
-    { name: "History & Culture", icon: "temple_hindu", count: "950 Qs", color: "from-[#d97706] to-[#fbbf24]" },
-    { name: "Economics & Planning", icon: "trending_up", count: "890 Qs", color: "from-[#ec4899] to-[#f472b6]" },
-    { name: "Public Administration", icon: "account_balance", count: "780 Qs", color: "from-[#534AB7] to-[#7c75ff]" },
-    { name: "Science & IT", icon: "devices", count: "650 Qs", color: "from-[#0284c7] to-[#38bdf8]" },
+  const defaultCategories: DefaultCategory[] = [
+    {
+      name: "General Knowledge",
+      icon: Globe,
+      count: "2.4k Qs",
+      tint: "bg-info-soft text-info-fg border-info/20",
+    },
+    {
+      name: "IQ & Logical Reasoning",
+      icon: Brain,
+      count: "1.8k Qs",
+      tint: "bg-brand-soft text-brand-fg border-brand/20",
+    },
+    {
+      name: "Constitution & Law",
+      icon: Scale,
+      count: "1.2k Qs",
+      tint: "bg-success-soft text-success-fg border-success/20",
+    },
+    {
+      name: "Geography & Environment",
+      icon: Mountain,
+      count: "1.1k Qs",
+      tint: "bg-success-soft text-success-fg border-success/20",
+    },
+    {
+      name: "History & Culture",
+      icon: Landmark,
+      count: "950 Qs",
+      tint: "bg-warning-soft text-warning-fg border-warning/20",
+    },
+    {
+      name: "Economics & Planning",
+      icon: TrendingUp,
+      count: "890 Qs",
+      tint: "bg-danger-soft text-danger-fg border-danger/20",
+    },
+    {
+      name: "Public Administration",
+      icon: BookOpen,
+      count: "780 Qs",
+      tint: "bg-brand-soft text-brand-fg border-brand/20",
+    },
+    {
+      name: "Science & IT",
+      icon: Cpu,
+      count: "650 Qs",
+      tint: "bg-info-soft text-info-fg border-info/20",
+    },
   ];
 
   const allCategoryPills = useMemo(() => {
@@ -201,103 +271,104 @@ export default function PracticeHomePage() {
   }, [dbSets]);
 
   const totalAvailableSets = dbSets.length;
-  const totalQuestionsInDb = dbSets.reduce((sum, s) => sum + (s.questionsCount || 0), 0);
+  const totalQuestionsInDb = dbSets.reduce(
+    (sum, s) => sum + (s.questionsCount || 0),
+    0
+  );
 
   return (
-    <div className="flex-1 flex flex-col overflow-hidden bg-[#0f1117]">
-      {/* Top Header Bar */}
-      <header className="h-14 border-b border-white/[0.08] bg-[#141721] flex items-center justify-between px-6 shrink-0 select-none">
-        <div className="flex items-center gap-3">
-          <div className="size-8 rounded-xl bg-gradient-to-tr from-[#534AB7] to-[#7c75ff] flex items-center justify-center text-white shadow-sm">
-            <span className="material-symbols-outlined text-[17px]">sports_esports</span>
-          </div>
-          <div>
-            <h1 className="text-[13px] font-bold text-white tracking-wide">Practice & Mock Test Arena</h1>
-            <p className="text-[9.5px] text-[#6b7280]">Loksewa PSC Interactive Drills & Examinations</p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2.5">
+    <div className="flex-1 flex flex-col overflow-hidden bg-canvas">
+      <PageHeader
+        title="Practice & Mock Test Arena"
+        subtitle="Loksewa PSC Interactive Drills & Examinations"
+        actions={
           <Link
             href="/quiz?category=General%20Knowledge&mode=practice"
-            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-gradient-to-r from-[#534AB7] to-[#6358d4] hover:from-[#6358d4] hover:to-[#756cf0] text-white text-[10.5px] font-bold uppercase tracking-wider rounded-xl shadow-md shadow-[#534AB7]/20 transition-all transform active:scale-95"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand hover:bg-brand-hover text-white text-xs font-semibold rounded-lg shadow-sm transition-all active:scale-[0.98]"
           >
-            <span className="material-symbols-outlined text-[15px]">bolt</span>
+            <Zap className="h-3.5 w-3.5" />
             Instant 10-Q Drill
           </Link>
-        </div>
-      </header>
+        }
+      />
 
-      {/* Main Content Scrollable Area */}
-      <div className="flex-1 overflow-y-auto custom-scrollbar p-6 max-w-7xl mx-auto w-full pb-20 space-y-9">
-        {/* Compact Hero Banner */}
-        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#181c28] via-[#141722] to-[#10131a] border border-white/[0.06] p-5 shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#534AB7]/20 border border-[#534AB7]/40 text-[#c4b5fd] text-[9.5px] font-bold uppercase tracking-wider mb-2">
-                <span className="size-1.5 rounded-full bg-[#22c55e] animate-pulse"></span>
+      <div className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 max-w-7xl mx-auto w-full pb-20 space-y-10">
+        {/* Hero Summary Banner */}
+        <div className="relative overflow-hidden rounded-2xl bg-surface border border-border p-6 shadow-card">
+          <div className="absolute inset-0 bg-gradient-to-br from-brand-soft/60 via-transparent to-transparent pointer-events-none" />
+          <div className="relative flex flex-wrap items-center justify-between gap-6">
+            <div className="max-w-2xl">
+              <Badge variant="success" dot className="mb-3">
                 Official Loksewa Syllabus Format
-              </div>
-              <h2 className="text-lg font-bold text-white font-headline">
+              </Badge>
+              <h2 className="text-xl sm:text-2xl font-bold text-fg-primary font-headline tracking-tight">
                 तयारी र नमुना परीक्षा केन्द्र (Examination Hub)
               </h2>
-              <p className="text-[11.5px] text-[#9ca3af] mt-0.5 font-[Mukta]">
+              <p className="text-sm text-fg-secondary mt-1.5 font-nepali leading-relaxed">
                 विषयगत अभ्यास मार्फत कमजोर क्षेत्रमा सुधार गर्नुहोस् वा तह ४ र ५ का समयसीमा सहितका नमुना परीक्षा दिनुहोस्।
               </p>
             </div>
 
-            {/* Quick Metrics */}
-            <div className="flex items-center gap-3">
-              <div className="bg-[#10131a] px-3.5 py-2 rounded-xl border border-white/[0.04] text-center">
-                <span className="text-[9px] font-bold uppercase text-[#6b7280] block">Exam Sets</span>
-                <span className="text-[14px] font-bold text-white font-headline">{totalAvailableSets || 6} Sets</span>
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="bg-subtle/80 px-4 py-2.5 rounded-xl border border-border text-center min-w-[96px]">
+                <span className="text-[11px] font-medium text-fg-muted block">
+                  Exam Sets
+                </span>
+                <span className="text-base font-bold text-fg-primary font-headline tabular-nums">
+                  {totalAvailableSets || 6} Sets
+                </span>
               </div>
-              <div className="bg-[#10131a] px-3.5 py-2 rounded-xl border border-white/[0.04] text-center">
-                <span className="text-[9px] font-bold uppercase text-[#6b7280] block">Total Questions</span>
-                <span className="text-[14px] font-bold text-[#c4b5fd] font-headline">{totalQuestionsInDb || "1,200+"}</span>
+              <div className="bg-subtle/80 px-4 py-2.5 rounded-xl border border-border text-center min-w-[96px]">
+                <span className="text-[11px] font-medium text-fg-muted block">
+                  Questions
+                </span>
+                <span className="text-base font-bold text-brand-fg font-headline tabular-nums">
+                  {totalQuestionsInDb || "1,200+"}
+                </span>
               </div>
-              <div className="bg-[#10131a] px-3.5 py-2 rounded-xl border border-white/[0.04] text-center">
-                <span className="text-[9px] font-bold uppercase text-[#6b7280] block">Marking</span>
-                <span className="text-[14px] font-bold text-[#4ade80] font-headline">+2.0 / -0.4</span>
+              <div className="bg-subtle/80 px-4 py-2.5 rounded-xl border border-border text-center min-w-[106px]">
+                <span className="text-[11px] font-medium text-fg-muted block">
+                  Marking
+                </span>
+                <span className="text-base font-bold text-success-fg font-headline tabular-nums">
+                  +2.0 / -0.4
+                </span>
               </div>
             </div>
           </div>
         </div>
 
-        {/* SECTION 1: Practice by Subject / Category (EXCEPT Level 4 & 5) */}
+        {/* SECTION 1: Subject-wise Practice */}
         <section className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <div className="size-7 rounded-lg bg-[#3b82f6]/20 border border-[#3b82f6]/40 flex items-center justify-center text-[#60a5fa]">
-                <span className="material-symbols-outlined text-[16px]">menu_book</span>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="h-9 w-9 rounded-lg bg-info-soft border border-info/20 flex items-center justify-center text-info-fg shrink-0">
+                <BookOpen className="h-4 w-4" />
               </div>
               <div>
-                <h3 className="text-[14px] font-bold text-white font-headline">
+                <h3 className="text-base font-bold text-fg-primary font-headline">
                   Section 1: विषयगत अभ्यास (Subject-wise Practice)
                 </h3>
-                <p className="text-[10.5px] text-[#6b7280]">
-                  Targeted practice categories from database (excluding Level 4 & 5).
+                <p className="text-xs text-fg-muted">
+                  Targeted practice categories from database (excluding Level 4 &amp; 5).
                 </p>
               </div>
             </div>
 
-            {/* Quick Search Bar */}
-            <div className="relative w-full sm:w-[220px]">
-              <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#6b7280] text-[15px]">
-                search
-              </span>
+            <div className="relative w-full sm:w-64">
+              <Search className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-fg-muted" />
               <input
                 type="text"
                 placeholder="Search topic or set..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full bg-[#10131a] border border-white/[0.08] rounded-xl pl-8.5 pr-3 py-1 text-[11px] text-white placeholder:text-[#4b5262] focus:outline-none focus:border-[#534AB7]/70 transition-all"
+                className="w-full bg-surface border border-border-strong rounded-lg pl-9 pr-3 py-2 text-xs text-fg-primary placeholder:text-fg-muted transition-all"
               />
             </div>
           </div>
 
-          {/* Minimal Filter Pills: All first, then all DB categories */}
-          <div className="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1">
+          {/* Filter Pills */}
+          <div className="flex items-center gap-2 overflow-x-auto custom-scrollbar pb-1">
             {allCategoryPills.map((cat) => {
               const isSelected = selectedCategory === cat;
               return (
@@ -305,10 +376,10 @@ export default function PracticeHomePage() {
                   key={cat}
                   type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-3 py-1 rounded-xl text-[10.5px] font-semibold whitespace-nowrap transition-all border ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all border ${
                     isSelected
-                      ? "bg-[#534AB7] border-[#7c75ff] text-white shadow-sm shadow-[#534AB7]/30"
-                      : "bg-[#141721] border-white/[0.06] text-[#9ca3af] hover:text-white hover:bg-white/[0.04]"
+                      ? "bg-brand border-brand text-white shadow-sm"
+                      : "bg-surface border-border text-fg-secondary hover:text-fg-primary hover:bg-subtle"
                   }`}
                 >
                   {cat === "All" ? "All Categories (सबै)" : cat}
@@ -317,185 +388,205 @@ export default function PracticeHomePage() {
             })}
           </div>
 
-          {/* Practice Sets List (If DB sets exist) */}
           {loading ? (
-            <div className="p-10 text-center bg-[#141721] rounded-2xl border border-white/[0.06]">
-              <span className="material-symbols-outlined text-[26px] text-[#534AB7] animate-spin mb-2">
-                progress_activity
-              </span>
-              <p className="text-[11px] text-[#6b7280]">Loading practice sets from database...</p>
+            <div className="p-12 text-center bg-surface rounded-2xl border border-border shadow-card">
+              <Loader2 className="h-7 w-7 text-brand animate-spin mx-auto mb-2" />
+              <p className="text-xs text-fg-muted">
+                Loading practice sets from database...
+              </p>
             </div>
           ) : filteredPracticeSets.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {filteredPracticeSets.map((set) => (
                 <div
                   key={set.id}
-                  className="bg-[#141721] border border-white/[0.06] hover:border-[#534AB7]/50 rounded-2xl p-4 flex flex-col justify-between transition-all group hover:bg-[#161a26] shadow-sm hover:shadow-lg hover:shadow-[#534AB7]/10"
+                  className="bg-surface border border-border hover:border-brand/40 rounded-xl p-5 flex flex-col justify-between transition-all group shadow-card hover:shadow-card-hover"
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] font-mono text-[9.5px] font-bold text-[#c4b5fd]">
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="px-2 py-0.5 rounded-md bg-subtle border border-border font-mono text-xs font-semibold text-brand-fg">
                         {set.setId}
                       </span>
-                      <span className="px-2 py-0.5 rounded text-[9px] font-bold bg-[#534AB7]/15 border border-[#534AB7]/30 text-[#a78bfa]">
+                      <Badge variant="brand">
                         {set.category || "Practice"}
-                      </span>
+                      </Badge>
                     </div>
 
-                    <h4 className="text-[13px] font-bold text-white font-[Mukta] leading-snug group-hover:text-[#a78bfa] transition-colors mb-2.5">
+                    <h4 className="text-sm font-bold text-fg-primary font-nepali leading-snug group-hover:text-brand-fg transition-colors mb-3">
                       {set.title}
                     </h4>
 
-                    <div className="flex items-center gap-3 text-[10.5px] text-[#6b7280] mb-3">
-                      <span className="flex items-center gap-1">
-                        <span className="material-symbols-outlined text-[13px] text-[#a78bfa]">quiz</span>
+                    <div className="flex items-center gap-4 text-xs text-fg-muted mb-4">
+                      <span className="flex items-center gap-1.5 tabular-nums">
+                        <HelpCircle className="h-3.5 w-3.5 text-brand-fg" />
                         {set.questionsCount || 10} Questions
                       </span>
-                      <span className="flex items-center gap-1">
-                        <span className="material-symbols-outlined text-[13px] text-[#a78bfa]">schedule</span>
-                        {set.duration || 15} Mins
+                      <span className="flex items-center gap-1.5 tabular-nums">
+                        <Clock className="h-3.5 w-3.5 text-brand-fg" />
+                        {set.duration || 15} mins
                       </span>
                     </div>
                   </div>
 
                   <Link
-                    href={`/quiz?setId=${encodeURIComponent(set.id)}&title=${encodeURIComponent(set.title)}&mode=practice`}
-                    className="w-full py-2 bg-white/[0.04] hover:bg-[#534AB7] border border-white/[0.06] hover:border-[#534AB7] text-[#d1d5db] hover:text-white rounded-xl text-[10.5px] font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 shadow-sm group-hover:shadow-[#534AB7]/20"
+                    href={`/quiz?setId=${encodeURIComponent(
+                      set.id
+                    )}&title=${encodeURIComponent(set.title)}&mode=practice`}
+                    className="w-full py-2.5 bg-subtle hover:bg-brand border border-border hover:border-brand text-fg-primary hover:text-white rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5"
                   >
-                    <span className="material-symbols-outlined text-[14px]">play_arrow</span>
+                    <Play className="h-3.5 w-3.5" />
                     Start Practice Quiz
                   </Link>
                 </div>
               ))}
             </div>
           ) : (
-            /* Visual Subject Topic Cards */
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {defaultCategories
-                .filter((cat) => selectedCategory === "All" || cat.name.toLowerCase() === selectedCategory.toLowerCase())
-                .map((cat) => (
-                  <div
-                    key={cat.name}
-                    className="bg-[#141721] border border-white/[0.06] hover:border-[#534AB7]/50 rounded-2xl p-4 flex flex-col justify-between transition-all group hover:bg-[#161a26] shadow-sm hover:shadow-lg hover:shadow-[#534AB7]/10"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <div className={`size-9 rounded-xl bg-gradient-to-tr ${cat.color} text-white flex items-center justify-center shadow-sm`}>
-                          <span className="material-symbols-outlined text-[18px]">{cat.icon}</span>
+                .filter(
+                  (cat) =>
+                    selectedCategory === "All" ||
+                    cat.name.toLowerCase() === selectedCategory.toLowerCase()
+                )
+                .map((cat) => {
+                  const Icon = cat.icon;
+                  return (
+                    <div
+                      key={cat.name}
+                      className="bg-surface border border-border hover:border-brand/40 rounded-xl p-5 flex flex-col justify-between transition-all group shadow-card hover:shadow-card-hover"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between mb-3.5">
+                          <div
+                            className={`h-10 w-10 rounded-xl border flex items-center justify-center ${cat.tint}`}
+                          >
+                            <Icon className="h-5 w-5" />
+                          </div>
+                          <Badge variant="neutral">{cat.count}</Badge>
                         </div>
-                        <span className="px-2 py-0.5 rounded text-[9.5px] font-bold bg-white/[0.04] border border-white/[0.06] text-[#c4b5fd]">
-                          {cat.count}
-                        </span>
+
+                        <h4 className="text-sm font-bold text-fg-primary font-headline group-hover:text-brand-fg transition-colors leading-snug mb-1">
+                          {cat.name}
+                        </h4>
+                        <p className="text-xs text-fg-muted">
+                          Standard 10-question timed drill
+                        </p>
                       </div>
 
-                      <h4 className="text-[13px] font-bold text-white group-hover:text-[#a78bfa] transition-colors leading-snug mb-1">
-                        {cat.name}
-                      </h4>
-                      <p className="text-[10px] text-[#6b7280]">
-                        Standard 10-Question Timed Practice
-                      </p>
+                      <div className="mt-4 pt-3.5 border-t border-border">
+                        <Link
+                          href={`/quiz?category=${encodeURIComponent(
+                            cat.name
+                          )}&mode=practice`}
+                          className="w-full py-2 bg-subtle hover:bg-brand border border-border hover:border-brand text-fg-primary hover:text-white rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5"
+                        >
+                          <Play className="h-3.5 w-3.5" />
+                          Practice Topic
+                        </Link>
+                      </div>
                     </div>
-
-                    <div className="mt-3.5 pt-3 border-t border-white/[0.04]">
-                      <Link
-                        href={`/quiz?category=${encodeURIComponent(cat.name)}&mode=practice`}
-                        className="w-full py-1.5 bg-white/[0.04] hover:bg-[#534AB7] border border-white/[0.06] hover:border-[#534AB7] text-[#d1d5db] hover:text-white rounded-xl text-[10.5px] font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-1"
-                      >
-                        <span className="material-symbols-outlined text-[14px]">play_arrow</span>
-                        Practice Topic
-                      </Link>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
             </div>
           )}
         </section>
 
-        {/* SECTION 2: Timed Mock Tests (Part A: Level 4 | Part B: Level 5) */}
-        <section className="space-y-4 pt-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <div className="size-7 rounded-lg bg-[#534AB7]/20 border border-[#534AB7]/40 flex items-center justify-center text-[#c4b5fd]">
-                <span className="material-symbols-outlined text-[16px]">assignment_turned_in</span>
+        {/* SECTION 2: Timed Mock Tests */}
+        <section className="space-y-4 pt-2">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="h-9 w-9 rounded-lg bg-brand-soft border border-brand/20 flex items-center justify-center text-brand-fg shrink-0">
+                <ClipboardCheck className="h-4 w-4" />
               </div>
               <div>
-                <h3 className="text-[14px] font-bold text-white font-headline">
+                <h3 className="text-base font-bold text-fg-primary font-headline">
                   Section 2: तहगत नमुना परीक्षा (Full Mock Test Sets)
                 </h3>
-                <p className="text-[10.5px] text-[#6b7280]">
+                <p className="text-xs text-fg-muted">
                   Full 50-question mock exams with real exam rules and negative mark calculation.
                 </p>
               </div>
             </div>
 
-            {/* Level 4 vs Level 5 Segment Switcher */}
-            <div className="flex bg-[#10131a] p-1 rounded-xl border border-white/[0.06]">
+            {/* Level 4 vs Level 5 Switcher */}
+            <div className="flex bg-subtle p-1 rounded-xl border border-border">
               <button
                 type="button"
                 onClick={() => setMockTab("level4")}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[10.5px] font-bold tracking-wide uppercase transition-all ${
+                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   mockTab === "level4"
-                    ? "bg-[#534AB7] text-white shadow-sm shadow-[#534AB7]/30"
-                    : "text-[#6b7280] hover:text-white"
+                    ? "bg-surface text-fg-primary shadow-card"
+                    : "text-fg-muted hover:text-fg-primary"
                 }`}
               >
-                <span className="material-symbols-outlined text-[14px]">school</span>
+                <GraduationCap className="h-3.5 w-3.5" />
                 Part A: तह ४ (खरिदार)
               </button>
               <button
                 type="button"
                 onClick={() => setMockTab("level5")}
-                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[10.5px] font-bold tracking-wide uppercase transition-all ${
+                className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   mockTab === "level5"
-                    ? "bg-[#534AB7] text-white shadow-sm shadow-[#534AB7]/30"
-                    : "text-[#6b7280] hover:text-white"
+                    ? "bg-surface text-fg-primary shadow-card"
+                    : "text-fg-muted hover:text-fg-primary"
                 }`}
               >
-                <span className="material-symbols-outlined text-[14px]">workspace_premium</span>
+                <Award className="h-3.5 w-3.5" />
                 Part B: तह ५ (नायब सुब्बा)
               </button>
             </div>
           </div>
 
-          {/* Active Level 4 or Level 5 Mock Sets Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {(mockTab === "level4" ? level4Sets : level5Sets).map((set) => (
               <div
                 key={set.id}
-                className="bg-[#141721] border border-white/[0.06] hover:border-[#534AB7]/60 rounded-2xl p-4.5 flex flex-col justify-between transition-all group hover:bg-[#161a26] shadow-sm hover:shadow-xl hover:shadow-[#534AB7]/10"
+                className="bg-surface border border-border hover:border-brand/50 rounded-xl p-5 flex flex-col justify-between transition-all group shadow-card hover:shadow-card-hover"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="px-2 py-0.5 rounded font-mono text-[9.5px] font-bold bg-[#534AB7]/20 border border-[#534AB7]/40 text-[#c4b5fd]">
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="px-2 py-0.5 rounded-md font-mono text-xs font-semibold bg-brand-soft border border-brand/20 text-brand-fg">
                       {set.setId || "SET"}
                     </span>
-                    <span className="text-[9.5px] font-bold text-[#4ade80] bg-[#22c55e]/10 border border-[#22c55e]/30 px-2 py-0.5 rounded">
+                    <Badge variant="success">
                       +{set.positiveMark || 2.0} / -{set.negativeMark || 0.4} Mark
-                    </span>
+                    </Badge>
                   </div>
 
-                  <h4 className="text-[13.5px] font-bold text-white font-[Mukta] leading-snug group-hover:text-[#a78bfa] transition-colors mb-3">
+                  <h4 className="text-sm font-bold text-fg-primary font-nepali leading-snug group-hover:text-brand-fg transition-colors mb-4">
                     {set.title}
                   </h4>
 
-                  <div className="grid grid-cols-2 gap-2 bg-[#10131a] p-2.5 rounded-xl border border-white/[0.04] mb-3 text-[10.5px]">
+                  <div className="grid grid-cols-2 gap-2.5 bg-subtle/70 p-3 rounded-lg border border-border mb-4">
                     <div>
-                      <span className="text-[#6b7280] block text-[9px] uppercase font-bold">Total Items</span>
-                      <span className="font-bold text-white">{set.questionsCount || 50} Questions</span>
+                      <span className="text-[11px] font-medium text-fg-muted block">
+                        Total Items
+                      </span>
+                      <span className="text-xs font-bold text-fg-primary tabular-nums">
+                        {set.questionsCount || 50} Questions
+                      </span>
                     </div>
                     <div>
-                      <span className="text-[#6b7280] block text-[9px] uppercase font-bold">Time Limit</span>
-                      <span className="font-bold text-white">{set.duration || 45} Minutes</span>
+                      <span className="text-[11px] font-medium text-fg-muted block">
+                        Time Limit
+                      </span>
+                      <span className="text-xs font-bold text-fg-primary tabular-nums">
+                        {set.duration || 45} Minutes
+                      </span>
                     </div>
                   </div>
                 </div>
 
                 <Link
-                  href={`/quiz?setId=${encodeURIComponent(set.id)}&title=${encodeURIComponent(set.title)}&level=${mockTab === "level4" ? "4" : "5"}`}
-                  className="w-full py-2.5 bg-gradient-to-r from-[#534AB7] to-[#6358d4] hover:from-[#6358d4] hover:to-[#756cf0] text-white rounded-xl text-[10.5px] font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 shadow-md shadow-[#534AB7]/20 transform active:scale-95"
+                  href={`/quiz?setId=${encodeURIComponent(
+                    set.id
+                  )}&title=${encodeURIComponent(set.title)}&level=${
+                    mockTab === "level4" ? "4" : "5"
+                  }`}
+                  className="w-full py-2.5 bg-brand hover:bg-brand-hover text-white rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1.5 shadow-sm active:scale-[0.98]"
                 >
-                  <span className="material-symbols-outlined text-[15px]">play_circle</span>
-                  Start {mockTab === "level4" ? "Level 4" : "Level 5"} Examination
+                  <PlayCircle className="h-4 w-4" />
+                  Start {mockTab === "level4" ? "Level 4" : "Level 5"} Exam
                 </Link>
               </div>
             ))}

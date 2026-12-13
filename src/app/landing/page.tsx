@@ -1,187 +1,186 @@
 import Link from "next/link";
+import {
+  Award,
+  BarChart3,
+  GraduationCap,
+  HelpCircle,
+  Languages,
+  LayoutGrid,
+  Play,
+  Shapes,
+  Timer,
+} from "lucide-react";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { Badge } from "@/components/ui/Badge";
 
 export default function LandingPage() {
   return (
-    <main className="min-h-screen bg-[#0f1117] text-white overflow-x-hidden">
+    <main className="min-h-screen bg-canvas text-fg-primary overflow-x-hidden">
       {/* Navigation */}
-      <nav className="fixed top-0 inset-x-0 z-50 border-b border-white/[0.08] bg-[#0f1117]/80 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="size-8 rounded-xl bg-gradient-to-tr from-[#534AB7] to-[#7c75ff] flex items-center justify-center shadow-lg shadow-[#534AB7]/30">
-              <span
-                className="material-symbols-outlined text-white text-[18px]"
-                style={{ fontVariationSettings: "'FILL' 1" }}
-              >
-                rocket_launch
-              </span>
+      <nav className="fixed top-0 inset-x-0 z-50 border-b border-border bg-surface/85 backdrop-blur-md">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+          <Link href="/landing" className="flex items-center gap-2 min-w-0">
+            <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-xl bg-brand text-white flex items-center justify-center shadow-sm shrink-0">
+              <GraduationCap className="h-4 w-4 sm:h-5 sm:w-5" />
             </div>
-            <span className="font-bold text-sm tracking-wider uppercase text-white">
+            <span className="font-bold text-sm sm:text-base font-headline tracking-tight text-fg-primary whitespace-nowrap">
               Play Loksewa
             </span>
-          </div>
+          </Link>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            <ThemeToggle className="h-8 w-8 sm:h-9 sm:w-9 p-0" />
             <Link
               href="/practice"
-              className="text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.08] text-white transition-all"
+              className="text-xs font-semibold px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg bg-surface hover:bg-subtle border border-border text-fg-primary shadow-card transition-colors whitespace-nowrap"
             >
-              Practice Arena
+              <span className="sm:hidden">Practice</span>
+              <span className="hidden sm:inline">Practice Arena</span>
             </Link>
             <Link
               href="/login"
-              className="text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-xl bg-gradient-to-r from-[#534AB7] to-[#6358d4] hover:from-[#6358d4] hover:to-[#756cf0] transition-all text-white shadow-md shadow-[#534AB7]/20"
+              className="text-xs font-semibold px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-brand hover:bg-brand-hover transition-colors text-white shadow-sm whitespace-nowrap"
             >
-              Admin Login
+              <span className="sm:hidden">Login</span>
+              <span className="hidden sm:inline">Admin Login</span>
             </Link>
           </div>
         </div>
       </nav>
 
       {/* Hero Section */}
-      <section className="relative flex flex-col items-center justify-center min-h-screen px-6 text-center pt-20">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[400px] bg-[#534AB7]/15 rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute bottom-1/4 right-1/4 w-[300px] h-[300px] bg-[#0d9488]/10 rounded-full blur-[100px] pointer-events-none" />
+      <section className="relative flex flex-col items-center justify-center min-h-[88vh] px-4 sm:px-6 text-center pt-28 pb-16">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgb(var(--brand)/0.10),transparent_60%)] pointer-events-none" />
 
-        {/* Badge */}
-        <div className="mb-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#534AB7]/40 bg-[#534AB7]/15 text-[#c4b5fd] text-xs font-semibold tracking-wider uppercase">
-          <span className="size-2 rounded-full bg-[#22c55e] animate-pulse" />
-          Nepal&apos;s #1 Loksewa PSC Exam Platform
-        </div>
+        <div className="relative max-w-4xl mx-auto flex flex-col items-center">
+          <Badge variant="success" dot className="mb-6 px-3.5 py-1">
+            Nepal&apos;s #1 Loksewa PSC Exam Platform
+          </Badge>
 
-        {/* Heading */}
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight leading-[1.08] max-w-4xl mb-6 font-headline">
-          Master Your{" "}
-          <span className="bg-gradient-to-r from-[#a78bfa] via-[#c4b5fd] to-[#7c75ff] bg-clip-text text-transparent">
-            Loksewa
-          </span>{" "}
-          Examinations
-        </h1>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.08] max-w-3xl mb-6 font-headline text-fg-primary">
+            Master Your{" "}
+            <span className="text-brand-fg">Loksewa</span>{" "}
+            Examinations
+          </h1>
 
-        {/* Subtitle */}
-        <p className="max-w-xl text-[#9ca3af] text-base sm:text-lg leading-relaxed mb-10 font-[Mukta]">
-          खरिदार (तह ४) र नायब सुब्बा (तह ५) का नमुना सेटहरू, विषयगत अभ्यास तथा समयसीमा सहितको पूर्ण परीक्षा सिमुलेटर।
-        </p>
+          <p className="max-w-xl text-fg-secondary text-base sm:text-lg leading-relaxed mb-10 font-nepali">
+            खरिदार (तह ४) र नायब सुब्बा (तह ५) का नमुना सेटहरू, विषयगत अभ्यास तथा समयसीमा सहितको पूर्ण परीक्षा सिमुलेटर।
+          </p>
 
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 items-center">
-          <Link
-            href="/practice"
-            className="group inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#534AB7] to-[#6358d4] text-white font-bold text-sm shadow-xl shadow-[#534AB7]/30 hover:shadow-[#534AB7]/50 hover:scale-[1.02] active:scale-[0.98] transition-all"
-          >
-            Start Practice & Mock Tests
-            <span className="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">
-              play_arrow
-            </span>
-          </Link>
-          <Link
-            href="/quiz?mode=practice&category=General%20Knowledge"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl border border-white/10 bg-white/[0.03] text-[#d1d5db] hover:text-white hover:border-white/20 text-sm font-semibold transition-all"
-          >
-            <span className="material-symbols-outlined text-[18px]">
-              quiz
-            </span>
-            Quick 10-Q Quiz
-          </Link>
-        </div>
-
-        {/* Stats Row */}
-        <div className="mt-16 grid grid-cols-3 gap-8 sm:gap-16 border-t border-white/[0.06] pt-10">
-          {[
-            { value: "10,000+", label: "Verified Questions" },
-            { value: "500+", label: "Model Sets" },
-            { value: "50,000+", label: "Aspirants" },
-          ].map((s) => (
-            <div key={s.label} className="text-center">
-              <div className="text-2xl sm:text-3xl font-black text-white mb-1 font-headline">
-                {s.value}
-              </div>
-              <div className="text-xs text-[#6b7280] uppercase tracking-wider font-bold">
-                {s.label}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Features Grid */}
-      <section className="py-24 px-6 relative">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-16">
-            <p className="text-xs text-[#a78bfa] font-bold uppercase tracking-[0.2em] mb-2">
-              Why Play Loksewa?
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-white font-headline">
-              Everything you need to top the ranking
-            </h2>
+          <div className="flex flex-col sm:flex-row gap-3.5 items-center">
+            <Link
+              href="/practice"
+              className="group inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-brand hover:bg-brand-hover text-white font-semibold text-sm shadow-sm transition-all active:scale-[0.98]"
+            >
+              Start Practice &amp; Mock Tests
+              <Play className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
+            </Link>
+            <Link
+              href="/quiz?mode=practice&category=General%20Knowledge"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl border border-border-strong bg-surface hover:bg-subtle text-fg-primary text-sm font-semibold shadow-card transition-colors"
+            >
+              <HelpCircle className="h-4 w-4 text-brand-fg" />
+              Quick 10-Q Quiz
+            </Link>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Stats Row */}
+          <div className="mt-14 w-full max-w-2xl bg-surface border border-border rounded-2xl p-6 shadow-card grid grid-cols-3 gap-6">
             {[
-              {
-                icon: "timer",
-                title: "Live Countdown Timer",
-                desc: "Real exam simulation with official 45-minute countdown and negative mark deductions.",
-              },
-              {
-                icon: "grid_view",
-                title: "Question Grid & Palette",
-                desc: "Jump freely between questions, flag doubts for review, and submit early at any time.",
-              },
-              {
-                icon: "translate",
-                title: "Bilingual Loksewa Format",
-                desc: "Every question crafted in pure Nepali (Mukta) with English translations.",
-              },
-              {
-                icon: "analytics",
-                title: "Instant Scoring & Reviews",
-                desc: "Automatic score calculation (+2.0 / -0.4) with detailed question-by-question explanations.",
-              },
-              {
-                icon: "school",
-                title: "Level 4 & Level 5 Sets",
-                desc: "Dedicated bundles tailored specifically for Kharidar and Nayab Subba syllabi.",
-              },
-              {
-                icon: "category",
-                title: "Subject-wise Drills",
-                desc: "Practice GK, IQ, Constitution, Geography, Economics, History, and IT independently.",
-              },
-            ].map((f) => (
-              <div
-                key={f.title}
-                className="p-6 rounded-2xl border border-white/[0.06] bg-[#141721] hover:border-[#534AB7]/40 hover:bg-[#161a26] transition-all"
-              >
-                <div className="size-11 rounded-xl flex items-center justify-center mb-4 bg-[#534AB7]/20 text-[#a78bfa] border border-[#534AB7]/30">
-                  <span
-                    className="material-symbols-outlined text-[22px]"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                  >
-                    {f.icon}
-                  </span>
+              { value: "10,000+", label: "Verified Questions" },
+              { value: "500+", label: "Model Sets" },
+              { value: "50,000+", label: "Aspirants" },
+            ].map((s) => (
+              <div key={s.label} className="text-center">
+                <div className="text-2xl sm:text-3xl font-extrabold text-fg-primary mb-1 font-headline tabular-nums">
+                  {s.value}
                 </div>
-                <h3 className="font-bold text-base mb-2 text-white font-headline">
-                  {f.title}
-                </h3>
-                <p className="text-sm text-[#9ca3af] leading-relaxed">{f.desc}</p>
+                <div className="text-xs text-fg-muted font-medium">
+                  {s.label}
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
+      {/* Features Grid */}
+      <section className="py-20 px-4 sm:px-6 border-t border-border bg-subtle/40">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-14">
+            <p className="text-xs text-brand-fg font-bold uppercase tracking-widest mb-2">
+              Why Play Loksewa?
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-fg-primary font-headline">
+              Everything you need to top the ranking
+            </h2>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {[
+              {
+                icon: Timer,
+                title: "Live Countdown Timer",
+                desc: "Real exam simulation with official 45-minute countdown and negative mark deductions.",
+              },
+              {
+                icon: LayoutGrid,
+                title: "Question Grid & Palette",
+                desc: "Jump freely between questions, flag doubts for review, and submit early at any time.",
+              },
+              {
+                icon: Languages,
+                title: "Bilingual Loksewa Format",
+                desc: "Every question crafted in pure Nepali (Mukta) with English translations.",
+              },
+              {
+                icon: BarChart3,
+                title: "Instant Scoring & Reviews",
+                desc: "Automatic score calculation (+2.0 / -0.4) with detailed question-by-question explanations.",
+              },
+              {
+                icon: Award,
+                title: "Level 4 & Level 5 Sets",
+                desc: "Dedicated bundles tailored specifically for Kharidar and Nayab Subba syllabi.",
+              },
+              {
+                icon: Shapes,
+                title: "Subject-wise Drills",
+                desc: "Practice GK, IQ, Constitution, Geography, Economics, History, and IT independently.",
+              },
+            ].map((f) => {
+              const Icon = f.icon;
+              return (
+                <div
+                  key={f.title}
+                  className="p-6 rounded-2xl border border-border bg-surface shadow-card hover:shadow-card-hover hover:border-brand/30 transition-all"
+                >
+                  <div className="h-11 w-11 rounded-xl flex items-center justify-center mb-4 bg-brand-soft text-brand-fg border border-brand/15">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="font-bold text-base mb-2 text-fg-primary font-headline">
+                    {f.title}
+                  </h3>
+                  <p className="text-sm text-fg-secondary leading-relaxed">
+                    {f.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Footer */}
-      <footer className="border-t border-white/[0.06] py-8 px-6 bg-[#0c0e14]">
+      <footer className="border-t border-border py-8 px-4 sm:px-6 bg-surface">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-[#6b7280]">
-            <span className="material-symbols-outlined text-[18px] text-[#a78bfa]">
-              rocket_launch
-            </span>
-            <span className="text-xs font-bold uppercase tracking-widest text-white">
+          <div className="flex items-center gap-2 text-fg-primary">
+            <GraduationCap className="h-5 w-5 text-brand-fg" />
+            <span className="text-sm font-bold font-headline">
               Play Loksewa
             </span>
           </div>
-          <p className="text-[11px] text-[#6b7280] uppercase tracking-wider font-medium">
+          <p className="text-xs text-fg-muted font-medium">
             © {new Date().getFullYear()} Play Loksewa. All rights reserved.
           </p>
         </div>

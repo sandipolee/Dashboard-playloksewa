@@ -14,14 +14,16 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeMode>("dark");
-  const [resolvedTheme, setResolvedTheme] = useState<"dark" | "light">("dark");
+  const [theme, setThemeState] = useState<ThemeMode>("light");
+  const [resolvedTheme, setResolvedTheme] = useState<"dark" | "light">("light");
   const [mounted, setMounted] = useState(false);
 
   const applyTheme = (targetTheme: ThemeMode) => {
-    let effective: "dark" | "light" = "dark";
+    let effective: "dark" | "light" = "light";
     if (targetTheme === "system") {
-      effective = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      effective = window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
     } else {
       effective = targetTheme;
     }
@@ -43,7 +45,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     setMounted(true);
     const saved = localStorage.getItem("app_theme") as ThemeMode | null;
-    const initialTheme: ThemeMode = saved || "dark";
+    const initialTheme: ThemeMode = saved || "light";
     setThemeState(initialTheme);
     applyTheme(initialTheme);
 
@@ -71,8 +73,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   return (
     <ThemeContext.Provider
       value={{
-        theme: mounted ? theme : "dark",
-        resolvedTheme: mounted ? resolvedTheme : "dark",
+        theme: mounted ? theme : "light",
+        resolvedTheme: mounted ? resolvedTheme : "light",
         setTheme,
         toggleTheme,
       }}

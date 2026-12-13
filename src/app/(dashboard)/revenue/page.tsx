@@ -1,105 +1,130 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import {
+  CreditCard,
+  Download,
+  Landmark,
+  RefreshCw,
+  Wallet,
+} from "lucide-react";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { StatCard } from "@/components/ui/StatCard";
+import { Badge } from "@/components/ui/Badge";
+
+const REVENUE_SERIES: Record<"7D" | "30D" | "1Y", number[]> = {
+  "7D": [58, 66, 72, 80, 76, 92, 95],
+  "30D": [
+    35, 45, 40, 55, 60, 50, 65, 75, 70, 85, 80, 95, 60, 75, 85, 70, 90, 100,
+    80, 90, 85, 95, 90, 100, 85, 90, 95, 100, 90, 95,
+  ],
+  "1Y": [40, 48, 55, 60, 68, 72, 78, 84, 88, 92, 95, 100],
+};
 
 export default function Revenue() {
   const [timeframe, setTimeframe] = useState<"7D" | "30D" | "1Y">("30D");
 
+  const revenueBars = REVENUE_SERIES[timeframe];
+
   return (
-    <div className="flex-1 flex flex-col overflow-hidden bg-[#0f1117]">
-      {/* Top Header Bar */}
-      <header className="h-16 border-b border-white/[0.08] bg-[#141721] flex items-center justify-between px-6 shrink-0 select-none">
-        <div className="flex items-center gap-2.5">
-          <Link href="/" className="text-[12px] font-semibold text-[#6b7280] hover:text-white transition-colors">
-            Dashboard
-          </Link>
-          <span className="text-[#3f4451] text-[12px]">/</span>
-          <h2 className="text-[13px] font-bold text-white tracking-wide">Revenue & Subscriptions</h2>
-        </div>
+    <div className="flex-1 flex flex-col overflow-hidden bg-canvas">
+      <PageHeader
+        title="Revenue & Subscriptions"
+        breadcrumb={[
+          { label: "Dashboard", href: "/" },
+          { label: "Revenue & Subscriptions" },
+        ]}
+        actions={
+          <>
+            <div className="flex items-center bg-subtle p-1 rounded-lg border border-border">
+              {(["7D", "30D", "1Y"] as const).map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setTimeframe(t)}
+                  className={`px-3 py-1 text-xs font-semibold rounded-md transition-all ${
+                    timeframe === t
+                      ? "bg-surface text-fg-primary shadow-card"
+                      : "text-fg-muted hover:text-fg-primary"
+                  }`}
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
 
-        <div className="flex items-center gap-3">
-          <div className="flex items-center bg-[#10131a] p-1 rounded-xl border border-white/[0.06]">
-            {(["7D", "30D", "1Y"] as const).map((t) => (
-              <button
-                key={t}
-                type="button"
-                onClick={() => setTimeframe(t)}
-                className={`px-3 py-1 text-[10px] font-bold rounded-lg transition-all ${
-                  timeframe === t
-                    ? "bg-[#534AB7] text-white shadow-sm"
-                    : "text-[#6b7280] hover:text-white"
-                }`}
-              >
-                {t}
-              </button>
-            ))}
-          </div>
-
-          <button
-            type="button"
-            className="flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-[#534AB7] to-[#6358d4] hover:from-[#6358d4] hover:to-[#756cf0] text-white text-[11px] font-bold uppercase tracking-wider rounded-xl shadow-lg shadow-[#534AB7]/25 transition-all"
-          >
-            <span className="material-symbols-outlined text-[16px]">download</span>
-            Export Statement
-          </button>
-        </div>
-      </header>
-
-      {/* Main Content Area */}
-      <div className="flex-1 overflow-y-auto custom-scrollbar p-6 max-w-7xl mx-auto w-full pb-16">
-        {/* Metric Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          {[
-            { label: "MONTHLY GROSS REVENUE", value: "Rs 1.84M", change: "+14.8%", icon: "account_balance", color: "from-[#22c55e] to-[#4ade80]" },
-            { label: "ACTIVE SUBSCRIBERS", value: "4,820", change: "+6.2%", icon: "card_membership", color: "from-[#534AB7] to-[#7c75ff]" },
-            { label: "AVERAGE REV PER USER", value: "Rs 382", change: "+2.4%", icon: "payments", color: "from-[#3b82f6] to-[#60a5fa]" },
-            { label: "RENEWAL CHURN RATE", value: "1.8%", sub: "Healthy (<2.5%)", icon: "sync_alt", color: "from-[#0d9488] to-[#2dd4bf]" },
-          ].map((stat) => (
-            <div
-              key={stat.label}
-              className="bg-[#141721] border border-white/[0.06] rounded-xl p-4 flex items-center justify-between shadow-sm"
+            <button
+              type="button"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand hover:bg-brand-hover text-white text-xs font-semibold rounded-lg shadow-sm transition-colors"
             >
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-[#6b7280] mb-1">{stat.label}</p>
-                <div className="flex items-baseline gap-2">
-                  <span className="text-[22px] font-bold text-white font-headline leading-tight">{stat.value}</span>
-                  {stat.change && (
-                    <span className="text-[10px] font-bold text-[#4ade80]">{stat.change}</span>
-                  )}
-                </div>
-                {stat.sub && <p className="text-[9.5px] text-[#4ade80] mt-0.5">{stat.sub}</p>}
-              </div>
-              <div className={`size-10 rounded-xl bg-gradient-to-tr ${stat.color} flex items-center justify-center text-white shadow-sm`}>
-                <span className="material-symbols-outlined text-[20px]">{stat.icon}</span>
-              </div>
-            </div>
-          ))}
+              <Download className="h-3.5 w-3.5" />
+              Export Statement
+            </button>
+          </>
+        }
+      />
+
+      <div className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 max-w-7xl mx-auto w-full pb-16 space-y-6">
+        {/* Metric Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <StatCard
+            label="Monthly Gross Revenue"
+            value="Rs 1.84M"
+            trend="+14.8%"
+            tone="success"
+            icon={<Landmark className="h-5 w-5" />}
+          />
+          <StatCard
+            label="Active Subscribers"
+            value="4,820"
+            trend="+6.2%"
+            tone="brand"
+            icon={<CreditCard className="h-5 w-5" />}
+          />
+          <StatCard
+            label="Average Rev Per User"
+            value="Rs 382"
+            trend="+2.4%"
+            tone="info"
+            icon={<Wallet className="h-5 w-5" />}
+          />
+          <StatCard
+            label="Renewal Churn Rate"
+            value="1.8%"
+            subtext="Healthy (<2.5%)"
+            tone="success"
+            icon={<RefreshCw className="h-5 w-5" />}
+          />
         </div>
 
-        {/* Revenue Breakdown Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
-          {/* Revenue Chart */}
-          <div className="lg:col-span-2 bg-[#141721] border border-white/[0.06] rounded-xl p-5 shadow-sm">
-            <div className="flex items-center justify-between mb-4">
+        {/* Revenue Breakdown */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Revenue Growth Chart */}
+          <div className="lg:col-span-2 bg-surface border border-border rounded-xl p-5 shadow-card flex flex-col justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
-                <h3 className="text-[14px] font-bold text-white mb-0.5">Revenue Growth Trend</h3>
-                <p className="text-[11px] text-[#6b7280]">Daily revenue volume generated from subscriptions & mock packs.</p>
+                <h3 className="text-sm font-bold text-fg-primary font-headline">
+                  Revenue Growth Trend
+                </h3>
+                <p className="text-xs text-fg-muted mt-0.5">
+                  Daily revenue volume generated from subscriptions &amp; mock packs.
+                </p>
               </div>
-              <span className="text-[12px] font-bold text-[#4ade80] bg-[#22c55e]/10 border border-[#22c55e]/30 px-2.5 py-1 rounded-lg">
-                +14.8% vs last month
-              </span>
+              <Badge variant="success">+14.8% vs last month</Badge>
             </div>
 
-            <div className="h-[200px] flex items-end gap-[4px] px-2 pt-4">
-              {[35, 45, 40, 55, 60, 50, 65, 75, 70, 85, 80, 95, 60, 75, 85, 70, 90, 100, 80, 90, 85, 95, 90, 100, 85, 90, 95, 100, 90, 95].map((h, i) => (
-                <div key={i} className="flex-1 flex flex-col items-center gap-1 group/bar relative">
+            <div className="h-52 flex items-end gap-1.5 pt-6 border-b border-border pb-1">
+              {revenueBars.map((h, i) => (
+                <div
+                  key={i}
+                  className="flex-1 h-full flex items-end group/bar relative"
+                >
                   <div
-                    className="w-full bg-[#0d9488]/30 hover:bg-[#2dd4bf] rounded-t transition-all cursor-pointer"
+                    className="w-full bg-success/30 hover:bg-success rounded-t-md transition-colors cursor-pointer"
                     style={{ height: `${h}%` }}
-                  ></div>
-                  <div className="absolute -top-7 px-1.5 py-0.5 rounded bg-[#1a1e2b] text-[9px] font-bold text-white border border-white/[0.1] opacity-0 group-hover/bar:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-20">
-                    Day {i + 1}: Rs {(h * 1200).toLocaleString()}
+                  />
+                  <div className="absolute -top-7 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-surface text-[11px] font-semibold text-fg-primary border border-border shadow-dropdown opacity-0 group-hover/bar:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-20 tabular-nums">
+                    Period {i + 1}: Rs {(h * 1200).toLocaleString()}
                   </div>
                 </div>
               ))}
@@ -107,69 +132,160 @@ export default function Revenue() {
           </div>
 
           {/* Subscriptions by Plan */}
-          <div className="bg-[#141721] border border-white/[0.06] rounded-xl p-5 shadow-sm flex flex-col justify-between">
-            <h3 className="text-[14px] font-bold text-white mb-3">Subscription Tier Share</h3>
+          <div className="bg-surface border border-border rounded-xl p-5 shadow-card flex flex-col justify-between">
+            <div>
+              <h3 className="text-sm font-bold text-fg-primary font-headline mb-4">
+                Subscription Tier Share
+              </h3>
 
-            <div className="flex flex-col gap-3.5">
-              {[
-                { plan: "Kharidar Exam Pass", price: "Rs 499", share: "45%", count: "2,169 users", color: "bg-[#534AB7]" },
-                { plan: "Nayab Subba Complete", price: "Rs 799", share: "35%", count: "1,687 users", color: "bg-[#0d9488]" },
-                { plan: "Officer All-Access VIP", price: "Rs 1,499", share: "20%", count: "964 users", color: "bg-[#d97706]" },
-              ].map((item) => (
-                <div key={item.plan} className="bg-[#10131a] p-3 rounded-xl border border-white/[0.04]">
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-[12px] font-bold text-white">{item.plan}</span>
-                    <span className="text-[11px] font-bold text-[#c4b5fd]">{item.price}</span>
+              <div className="flex flex-col gap-3.5">
+                {[
+                  {
+                    plan: "Kharidar Exam Pass",
+                    price: "Rs 499",
+                    share: "45%",
+                    count: "2,169 users",
+                    color: "bg-brand",
+                  },
+                  {
+                    plan: "Nayab Subba Complete",
+                    price: "Rs 799",
+                    share: "35%",
+                    count: "1,687 users",
+                    color: "bg-success",
+                  },
+                  {
+                    plan: "Officer All-Access VIP",
+                    price: "Rs 1,499",
+                    share: "20%",
+                    count: "964 users",
+                    color: "bg-warning",
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.plan}
+                    className="bg-subtle/60 p-3.5 rounded-xl border border-border"
+                  >
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-xs font-semibold text-fg-primary">
+                        {item.plan}
+                      </span>
+                      <span className="text-xs font-bold text-brand-fg tabular-nums">
+                        {item.price}
+                      </span>
+                    </div>
+                    <div className="w-full h-2 bg-muted rounded-full overflow-hidden mb-2">
+                      <div
+                        className={`h-full ${item.color} rounded-full`}
+                        style={{ width: item.share }}
+                      />
+                    </div>
+                    <div className="flex justify-between text-xs text-fg-muted">
+                      <span>{item.count}</span>
+                      <span className="font-semibold text-fg-primary tabular-nums">
+                        {item.share}
+                      </span>
+                    </div>
                   </div>
-                  <div className="w-full h-1.5 bg-white/[0.06] rounded-full overflow-hidden mb-1.5">
-                    <div className={`h-full ${item.color} rounded-full`} style={{ width: item.share }}></div>
-                  </div>
-                  <div className="flex justify-between text-[10px] text-[#6b7280]">
-                    <span>{item.count}</span>
-                    <span className="font-bold text-white">{item.share}</span>
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
         </div>
 
         {/* Transactions Table */}
-        <div className="bg-[#141721] border border-white/[0.06] rounded-xl overflow-hidden shadow-sm">
-          <div className="px-5 py-4 border-b border-white/[0.06] flex items-center justify-between">
-            <h3 className="text-[14px] font-bold text-white">Recent Payment Transactions</h3>
-            <span className="text-[11px] text-[#6b7280]">All transactions synced with Nepali Payment Gateways</span>
+        <div className="bg-surface border border-border rounded-xl overflow-hidden shadow-card">
+          <div className="px-5 py-4 border-b border-border flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-sm font-bold text-fg-primary font-headline">
+              Recent Payment Transactions
+            </h3>
+            <span className="text-xs text-fg-muted">
+              All transactions synced with Nepali Payment Gateways
+            </span>
           </div>
 
           <div className="overflow-x-auto custom-scrollbar">
-            <table className="w-full min-w-[650px] text-left">
+            <table className="w-full min-w-[680px] text-left">
               <thead>
-                <tr className="border-b border-white/[0.06] bg-[#10131a]">
-                  <th className="px-5 py-3.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#6b7280]">Transaction ID</th>
-                  <th className="px-5 py-3.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#6b7280]">Candidate</th>
-                  <th className="px-5 py-3.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#6b7280]">Plan Purchased</th>
-                  <th className="px-5 py-3.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#6b7280]">Gateway</th>
-                  <th className="px-5 py-3.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#6b7280]">Amount</th>
-                  <th className="px-5 py-3.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#6b7280] text-right">Status</th>
+                <tr className="border-b border-border bg-subtle/60">
+                  <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                    Transaction ID
+                  </th>
+                  <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                    Candidate
+                  </th>
+                  <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                    Plan Purchased
+                  </th>
+                  <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                    Gateway
+                  </th>
+                  <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                    Amount
+                  </th>
+                  <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted text-right">
+                    Status
+                  </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.04]">
+              <tbody className="divide-y divide-border">
                 {[
-                  { tx: "TXN-90218", name: "Suman Shrestha", plan: "Kharidar Exam Pass (6 Months)", method: "eSewa", amount: "Rs 499", status: "Success" },
-                  { tx: "TXN-90219", name: "Pooja Adhikari", plan: "Officer All-Access VIP", method: "Khalti", amount: "Rs 1,499", status: "Success" },
-                  { tx: "TXN-90220", name: "Aayush Pokharel", plan: "Nayab Subba Complete Pack", method: "ConnectIPS", amount: "Rs 799", status: "Success" },
-                  { tx: "TXN-90221", name: "Bikash Thapa", plan: "Kharidar Exam Pass", method: "Fonepay", amount: "Rs 499", status: "Success" },
+                  {
+                    tx: "TXN-90218",
+                    name: "Suman Shrestha",
+                    plan: "Kharidar Exam Pass (6 Months)",
+                    method: "eSewa",
+                    amount: "Rs 499",
+                    status: "Success",
+                  },
+                  {
+                    tx: "TXN-90219",
+                    name: "Pooja Adhikari",
+                    plan: "Officer All-Access VIP",
+                    method: "Khalti",
+                    amount: "Rs 1,499",
+                    status: "Success",
+                  },
+                  {
+                    tx: "TXN-90220",
+                    name: "Aayush Pokharel",
+                    plan: "Nayab Subba Complete Pack",
+                    method: "ConnectIPS",
+                    amount: "Rs 799",
+                    status: "Success",
+                  },
+                  {
+                    tx: "TXN-90221",
+                    name: "Bikash Thapa",
+                    plan: "Kharidar Exam Pass",
+                    method: "Fonepay",
+                    amount: "Rs 499",
+                    status: "Success",
+                  },
                 ].map((row) => (
-                  <tr key={row.tx} className="hover:bg-white/[0.02] transition-colors">
-                    <td className="px-5 py-3.5 font-mono text-[11px] font-bold text-[#c4b5fd]">{row.tx}</td>
-                    <td className="px-5 py-3.5 text-[12px] font-semibold text-white">{row.name}</td>
-                    <td className="px-5 py-3.5 text-[12px] text-[#9ca3af]">{row.plan}</td>
-                    <td className="px-5 py-3.5 text-[12px] font-medium text-white">{row.method}</td>
-                    <td className="px-5 py-3.5 text-[12px] font-bold text-[#4ade80]">{row.amount}</td>
+                  <tr
+                    key={row.tx}
+                    className="hover:bg-subtle/40 transition-colors"
+                  >
+                    <td className="px-5 py-3.5 font-mono text-xs font-semibold text-brand-fg">
+                      {row.tx}
+                    </td>
+                    <td className="px-5 py-3.5 text-sm font-semibold text-fg-primary">
+                      {row.name}
+                    </td>
+                    <td className="px-5 py-3.5 text-sm text-fg-secondary">
+                      {row.plan}
+                    </td>
+                    <td className="px-5 py-3.5 text-sm font-medium text-fg-primary">
+                      {row.method}
+                    </td>
+                    <td className="px-5 py-3.5 text-sm font-bold text-success-fg tabular-nums">
+                      {row.amount}
+                    </td>
                     <td className="px-5 py-3.5 text-right">
-                      <span className="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#22c55e]/15 border border-[#22c55e]/30 text-[#4ade80]">
+                      <Badge variant="success" dot>
                         {row.status}
-                      </span>
+                      </Badge>
                     </td>
                   </tr>
                 ))}
