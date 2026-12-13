@@ -14,14 +14,14 @@ interface StatCardProps {
 }
 
 const toneStyles: Record<StatTone, string> = {
-  brand: "bg-brand-soft text-brand-fg border-brand/15",
-  success: "bg-success-soft text-success-fg border-success/15",
-  warning: "bg-warning-soft text-warning-fg border-warning/15",
-  info: "bg-info-soft text-info-fg border-info/15",
-  neutral: "bg-subtle text-fg-secondary border-border",
+  brand: "bg-brand-soft text-brand-fg",
+  success: "bg-success-soft text-success-fg",
+  warning: "bg-warning-soft text-warning-fg",
+  info: "bg-info-soft text-info-fg",
+  neutral: "bg-subtle text-fg-secondary",
 };
 
-/** Clean SaaS KPI card with tabular figures and tinted icon slot. */
+/** Editorial paper KPI card matching DESIGN.md elevation and typography. */
 export function StatCard({
   label,
   value,
@@ -34,20 +34,20 @@ export function StatCard({
   return (
     <div
       className={cn(
-        "bg-surface border border-border rounded-xl p-5 shadow-card transition-all hover:shadow-card-hover flex items-start justify-between gap-4",
+        "bg-surface border border-border rounded-[20px] p-5 shadow-card dark:shadow-none transition-all hover:shadow-card-hover dark:hover:border-border-strong flex items-start justify-between gap-4",
         className
       )}
     >
       <div className="min-w-0">
-        <p className="text-xs font-medium text-fg-muted uppercase tracking-wider mb-1.5 truncate">
+        <p className="text-[10.5px] font-bold text-fg-muted uppercase tracking-[0.09em] mb-2 truncate">
           {label}
         </p>
         <div className="flex items-baseline gap-2">
-          <p className="text-2xl font-bold text-fg-primary font-headline tracking-tight tabular-nums leading-none">
+          <p className="text-2xl font-bold text-fg-primary font-mono tracking-tight tabular-nums leading-none">
             {value}
           </p>
           {trend && (
-            <span className="text-xs font-semibold text-success-fg tabular-nums">
+            <span className="text-xs font-bold text-success-fg font-mono tabular-nums">
               {trend}
             </span>
           )}
@@ -59,7 +59,7 @@ export function StatCard({
 
       <div
         className={cn(
-          "h-10 w-10 rounded-xl border flex items-center justify-center shrink-0",
+          "h-10 w-10 rounded-xl flex items-center justify-center shrink-0",
           toneStyles[tone]
         )}
       >

@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Pencil, PlusCircle, Search, Trash2 } from "lucide-react";
+import { Pencil, PlusCircle, Trash2 } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Badge } from "@/components/ui/Badge";
+import { PillSearchBar } from "@/components/ui/PillSearchBar";
 
 interface QuestionRow {
   id: string;
@@ -96,7 +97,7 @@ export default function QuestionsPage() {
         actions={
           <Link
             href="/model-sets/create"
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand hover:bg-brand-hover text-white text-xs font-semibold rounded-lg shadow-sm transition-all active:scale-[0.98]"
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand hover:bg-brand-hover text-on-brand text-xs font-semibold rounded-full transition-all active:scale-[0.98]"
           >
             <PlusCircle className="h-4 w-4" />
             Add to Model Set
@@ -106,28 +107,25 @@ export default function QuestionsPage() {
 
       <div className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 max-w-7xl mx-auto w-full pb-16 space-y-6">
         {/* Search & Filter Bar */}
-        <div className="bg-surface border border-border rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-card">
-          <div className="relative flex-1 min-w-[240px] max-w-md">
-            <Search className="h-4 w-4 text-fg-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="Search by ID, Nepali text, English keyword, or category..."
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex-1 min-w-[240px] max-w-md">
+            <PillSearchBar
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-surface border border-border-strong rounded-lg pl-10 pr-4 py-2 text-sm text-fg-primary placeholder:text-fg-muted transition-all"
+              onChange={setSearch}
+              placeholder="Search by ID, Nepali text, English keyword, or category..."
             />
           </div>
 
-          <div className="flex items-center gap-1 bg-subtle p-1 rounded-lg border border-border">
+          <div className="flex items-center gap-2 flex-wrap">
             {(["All", "Easy", "Medium", "Hard"] as const).map((diff) => (
               <button
                 key={diff}
                 type="button"
                 onClick={() => setSelectedDifficulty(diff)}
-                className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
+                className={`px-4 py-2 rounded-full border-0 text-xs font-semibold transition-colors ${
                   selectedDifficulty === diff
-                    ? "bg-surface text-fg-primary shadow-card"
-                    : "text-fg-muted hover:text-fg-primary"
+                    ? "bg-brand text-on-brand"
+                    : "bg-pill-inactive text-pill-inactive-fg hover:bg-muted"
                 }`}
               >
                 {diff}
@@ -137,27 +135,27 @@ export default function QuestionsPage() {
         </div>
 
         {/* Questions Table */}
-        <div className="bg-surface border border-border rounded-xl overflow-hidden shadow-card">
+        <div className="bg-surface border border-border rounded-[20px] overflow-hidden shadow-card dark:shadow-none">
           <div className="overflow-x-auto custom-scrollbar">
             <table className="w-full min-w-[680px] text-left">
               <thead>
                 <tr className="border-b border-border bg-subtle/60">
-                  <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                  <th className="px-5 py-3.5 text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted">
                     ID
                   </th>
-                  <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                  <th className="px-5 py-3.5 text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted">
                     Question Content
                   </th>
-                  <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                  <th className="px-5 py-3.5 text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted">
                     Category
                   </th>
-                  <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                  <th className="px-5 py-3.5 text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted">
                     Difficulty
                   </th>
-                  <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                  <th className="px-5 py-3.5 text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted">
                     Status
                   </th>
-                  <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted text-right">
+                  <th className="px-5 py-3.5 text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted text-right">
                     Actions
                   </th>
                 </tr>
@@ -181,16 +179,16 @@ export default function QuestionsPage() {
                   return (
                     <tr
                       key={q.id}
-                      className="hover:bg-subtle/40 transition-colors group"
+                      className="hover:bg-subtle/40 transition-colors"
                     >
                       <td className="px-5 py-4 align-top">
-                        <span className="inline-flex px-2 py-0.5 rounded-md bg-subtle border border-border text-xs font-mono font-semibold text-brand-fg">
+                        <span className="inline-flex px-2.5 py-1 rounded-full bg-pill-inactive text-xs font-mono font-bold text-pill-inactive-fg">
                           {q.id}
                         </span>
                       </td>
 
                       <td className="px-5 py-4 max-w-lg">
-                        <p className="text-sm font-semibold text-fg-primary font-nepali leading-relaxed mb-0.5">
+                        <p className="text-[15px] font-bold text-fg-primary font-nepali leading-relaxed mb-0.5">
                           {q.stemNp}
                         </p>
                         <p className="text-xs text-fg-secondary italic leading-relaxed">
@@ -198,7 +196,7 @@ export default function QuestionsPage() {
                         </p>
                         <p className="text-xs text-fg-muted mt-1.5">
                           Correct:{" "}
-                          <span className="text-brand-fg font-semibold">
+                          <span className="text-brand-fg font-bold">
                             {q.correctOption}
                           </span>
                         </p>
@@ -222,7 +220,7 @@ export default function QuestionsPage() {
                         <div className="inline-flex items-center justify-end gap-1">
                           <button
                             type="button"
-                            className="p-2 rounded-lg text-fg-muted hover:text-fg-primary hover:bg-subtle transition-colors"
+                            className="p-2 rounded-full text-fg-muted hover:text-fg-primary hover:bg-subtle transition-colors"
                             title="Edit Question"
                             aria-label="Edit Question"
                           >
@@ -230,7 +228,7 @@ export default function QuestionsPage() {
                           </button>
                           <button
                             type="button"
-                            className="p-2 rounded-lg text-fg-muted hover:text-danger-fg hover:bg-danger-soft transition-colors"
+                            className="p-2 rounded-full text-fg-muted hover:text-danger-fg hover:bg-danger-soft transition-colors"
                             title="Delete"
                             aria-label="Delete"
                           >

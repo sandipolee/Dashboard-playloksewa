@@ -151,7 +151,7 @@ export default function CategorySelector({
                   className="w-full flex items-center justify-between p-2.5 rounded-lg bg-brand-soft hover:bg-brand/15 border border-brand/25 text-left transition-colors"
                 >
                   <div className="flex items-center gap-2.5">
-                    <div className="h-7 w-7 rounded-md bg-brand text-white flex items-center justify-center shrink-0">
+                    <div className="h-7 w-7 rounded-md bg-brand text-on-brand flex items-center justify-center shrink-0">
                       <Plus className="h-4 w-4" />
                     </div>
                     <div>
@@ -183,19 +183,19 @@ export default function CategorySelector({
                         onClick={() => handleSelect(cat)}
                         className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-left transition-colors ${
                           isSelected
-                            ? "bg-brand text-white font-semibold"
+                            ? "bg-brand text-on-brand font-semibold"
                             : "hover:bg-subtle text-fg-primary"
                         }`}
                       >
                         <div className="flex items-center gap-2.5">
                           <Folder
                             className={`h-4 w-4 ${
-                              isSelected ? "text-white" : "text-fg-muted"
+                              isSelected ? "text-on-brand" : "text-fg-muted"
                             }`}
                           />
                           <span className="text-xs">{cat}</span>
                         </div>
-                        {isSelected && <Check className="h-4 w-4 text-white" />}
+                        {isSelected && <Check className="h-4 w-4 text-on-brand" />}
                       </button>
                     );
                   })}
@@ -230,10 +230,10 @@ export default function CategorySelector({
                 key={cat}
                 type="button"
                 onClick={() => onChange(cat)}
-                className={`px-2.5 py-1 rounded-full text-xs font-medium transition-colors border ${
+                className={`px-3 py-1 rounded-full border-0 text-xs font-semibold transition-colors ${
                   isSelected
-                    ? "bg-brand border-brand text-white font-semibold"
-                    : "bg-subtle border-border text-fg-secondary hover:text-fg-primary hover:bg-muted/60"
+                    ? "bg-brand text-on-brand"
+                    : "bg-pill-inactive text-pill-inactive-fg hover:bg-muted"
                 }`}
               >
                 {cat}

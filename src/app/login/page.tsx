@@ -15,7 +15,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { ColorStyleToggle, ThemeToggle } from "@/components/ui/ThemeToggle";
 
 export default function Login() {
   const router = useRouter();
@@ -104,29 +104,30 @@ export default function Login() {
   };
 
   return (
-    <main className="min-h-screen flex flex-col justify-between relative overflow-hidden px-4 sm:px-6 py-6 bg-canvas text-fg-primary">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgb(var(--brand)/0.08),transparent_55%)] pointer-events-none" />
-
+    <main className="min-h-screen flex flex-col justify-between px-4 sm:px-6 py-6 bg-canvas text-fg-primary">
       {/* Top Utility Row */}
-      <div className="relative z-10 max-w-6xl w-full mx-auto flex items-center justify-between">
+      <div className="max-w-6xl w-full mx-auto flex items-center justify-between">
         <Link
           href="/landing"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface hover:bg-subtle text-xs font-semibold text-fg-secondary hover:text-fg-primary shadow-card transition-colors"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-pill-inactive hover:bg-muted text-xs font-semibold text-pill-inactive-fg transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to Home
         </Link>
-        <ThemeToggle className="h-9 w-9 p-0" />
+        <div className="flex items-center gap-2">
+          <ColorStyleToggle className="h-9 w-9 p-0" />
+          <ThemeToggle className="h-9 w-9 p-0" />
+        </div>
       </div>
 
       {/* Centered Card */}
-      <div className="w-full max-w-md mx-auto relative z-10 my-8">
-        <div className="bg-surface border border-border rounded-2xl p-7 sm:p-9 shadow-card">
+      <div className="w-full max-w-md mx-auto my-8 animate-settle">
+        <div className="bg-surface border border-border rounded-[24px] p-7 sm:p-9 shadow-card dark:shadow-none">
           <div className="flex flex-col items-center mb-7 text-center">
-            <div className="h-12 w-12 rounded-2xl bg-brand text-white flex items-center justify-center mb-4 shadow-sm">
+            <div className="h-12 w-12 rounded-2xl bg-brand text-on-brand flex items-center justify-center mb-4">
               <GraduationCap className="h-6 w-6" />
             </div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-fg-primary font-headline mb-1">
+            <h1 className="text-2xl font-extrabold tracking-tight text-fg-primary mb-1">
               Play Loksewa
             </h1>
             <p className="text-xs text-fg-muted font-medium">
@@ -136,10 +137,10 @@ export default function Login() {
 
           {message && (
             <div
-              className={`mb-5 p-3 rounded-xl text-xs font-semibold flex items-center gap-2.5 border ${
+              className={`mb-5 p-3.5 rounded-2xl text-xs font-semibold flex items-center gap-2.5 ${
                 message.type === "success"
-                  ? "bg-success-soft border-success/30 text-success-fg"
-                  : "bg-danger-soft border-danger/30 text-danger-fg"
+                  ? "bg-success-soft text-success-fg"
+                  : "bg-danger-soft text-danger-fg"
               }`}
             >
               {message.type === "success" ? (
@@ -200,7 +201,7 @@ export default function Login() {
               <button
                 disabled={loading}
                 type="submit"
-                className="w-full bg-brand hover:bg-brand-hover text-white font-semibold py-3 rounded-xl shadow-sm active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer text-sm"
+                className="w-full bg-brand hover:bg-brand-hover text-on-brand font-semibold py-3 rounded-full active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer text-sm"
               >
                 {loading ? (
                   <span>Authenticating...</span>
@@ -224,7 +225,7 @@ export default function Login() {
                   setIsSignUp(!isSignUp);
                   setMessage(null);
                 }}
-                className="text-xs font-medium text-brand-fg hover:underline"
+                className="text-xs font-semibold text-brand-fg hover:underline"
               >
                 {isSignUp
                   ? "Already have credentials? Sign In"
@@ -247,7 +248,7 @@ export default function Login() {
         </div>
       </div>
 
-      <p className="relative z-10 text-center text-xs text-fg-muted">
+      <p className="text-center text-xs text-fg-muted">
         © {new Date().getFullYear()} Play Loksewa. All rights reserved.
       </p>
     </main>

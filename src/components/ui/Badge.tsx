@@ -4,6 +4,7 @@ import { cn } from "@/lib/cn";
 export type BadgeVariant =
   | "neutral"
   | "brand"
+  | "solid"
   | "success"
   | "warning"
   | "danger"
@@ -17,24 +18,26 @@ interface BadgeProps {
 }
 
 const variantStyles: Record<BadgeVariant, string> = {
-  neutral: "bg-subtle text-fg-secondary border-border",
-  brand: "bg-brand-soft text-brand-fg border-brand/20",
-  success: "bg-success-soft text-success-fg border-success/20",
-  warning: "bg-warning-soft text-warning-fg border-warning/20",
-  danger: "bg-danger-soft text-danger-fg border-danger/20",
-  info: "bg-info-soft text-info-fg border-info/20",
+  neutral: "bg-pill-inactive text-pill-inactive-fg",
+  brand: "bg-brand-soft text-brand-fg",
+  solid: "bg-brand text-on-brand",
+  success: "bg-success-soft text-success-fg",
+  warning: "bg-warning-soft text-warning-fg",
+  danger: "bg-danger-soft text-danger-fg",
+  info: "bg-info-soft text-info-fg",
 };
 
 const dotStyles: Record<BadgeVariant, string> = {
   neutral: "bg-fg-muted",
   brand: "bg-brand",
+  solid: "bg-on-brand",
   success: "bg-success",
   warning: "bg-warning",
   danger: "bg-danger",
   info: "bg-info",
 };
 
-/** Semantic pill badge for statuses, tags, and categories. */
+/** Borderless full-pill tag/badge matching DESIGN.md section 5 & 7. */
 export function Badge({
   children,
   variant = "neutral",
@@ -44,7 +47,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium leading-tight whitespace-nowrap",
+        "inline-flex items-center gap-1.5 rounded-full border-0 px-2.5 py-1 text-xs font-semibold leading-none whitespace-nowrap",
         variantStyles[variant],
         className
       )}

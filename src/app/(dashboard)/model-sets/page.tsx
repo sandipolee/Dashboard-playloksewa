@@ -10,18 +10,19 @@ import {
   FileSpreadsheet,
   FileX2,
   HelpCircle,
-  Lightbulb,
   Loader2,
   Pencil,
   Plus,
   RefreshCw,
-  Search,
   Trash2,
   X,
 } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { StatCard } from "@/components/ui/StatCard";
 import { Badge } from "@/components/ui/Badge";
+import { PillSearchBar } from "@/components/ui/PillSearchBar";
+import { useTheme } from "@/components/ThemeContext";
+import { getReviewSemanticColors } from "@/lib/scoreColor";
 
 interface ModelSetItem {
   id: string;
@@ -50,6 +51,10 @@ interface QuestionDetail {
 }
 
 export default function ModelSets() {
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
+  const semantic = getReviewSemanticColors(isDark);
+
   const [sets, setSets] = useState<ModelSetItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -180,13 +185,12 @@ export default function ModelSets() {
 
   return (
     <div className="flex-1 flex flex-col overflow-hidden bg-canvas">
-      {/* Toast Alert */}
       {toast && (
         <div
-          className={`fixed top-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl border shadow-dropdown flex items-center gap-2 max-w-md text-xs font-semibold backdrop-blur-md ${
+          className={`fixed top-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full shadow-dropdown flex items-center gap-2 max-w-md text-xs font-semibold backdrop-blur-md ${
             toast.type === "success"
-              ? "bg-success-soft border-success/30 text-success-fg"
-              : "bg-danger-soft border-danger/30 text-danger-fg"
+              ? "bg-success-soft text-success-fg"
+              : "bg-danger-soft text-danger-fg"
           }`}
         >
           {toast.type === "success" ? (
@@ -210,7 +214,7 @@ export default function ModelSets() {
               type="button"
               onClick={fetchSets}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-border bg-surface hover:bg-subtle text-fg-secondary hover:text-fg-primary text-xs font-semibold shadow-card transition-colors disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-pill-inactive hover:bg-muted text-pill-inactive-fg text-xs font-semibold transition-colors disabled:opacity-50"
             >
               <RefreshCw
                 className={`h-3.5 w-3.5 ${
@@ -221,7 +225,7 @@ export default function ModelSets() {
             </button>
             <Link
               href="/model-sets/create"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand hover:bg-brand-hover text-white text-xs font-semibold shadow-sm transition-all active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand hover:bg-brand-hover text-on-brand text-xs font-semibold transition-all active:scale-[0.98]"
             >
               <Plus className="h-4 w-4" />
               Create Exam Set
@@ -232,7 +236,7 @@ export default function ModelSets() {
 
       <div className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 max-w-7xl mx-auto w-full pb-16 space-y-6">
         {/* Metrics */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 animate-settle">
           <StatCard
             label="Total Model Sets"
             value={sets.length}
@@ -260,42 +264,37 @@ export default function ModelSets() {
         </div>
 
         {/* Search & Filters */}
-        <div className="bg-surface border border-border rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-card">
-          <div className="relative flex-1 min-w-[240px] max-w-md">
-            <Search className="h-4 w-4 text-fg-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="Search by title, subject category, or Set ID..."
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex-1 min-w-[240px] max-w-md">
+            <PillSearchBar
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="w-full rounded-lg border border-border-strong bg-surface pl-10 pr-4 py-2 text-sm text-fg-primary placeholder:text-fg-muted transition-all"
+              onChange={setSearch}
+              placeholder="Search by title, subject category, or Set ID..."
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="flex bg-subtle p-1 rounded-lg border border-border">
-              {(["All", "Published", "Draft"] as const).map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  onClick={() => setFilterStatus(s)}
-                  className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
-                    filterStatus === s
-                      ? "bg-surface text-fg-primary shadow-card"
-                      : "text-fg-muted hover:text-fg-primary"
-                  }`}
-                >
-                  {s}
-                </button>
-              ))}
-            </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {(["All", "Published", "Draft"] as const).map((s) => (
+              <button
+                key={s}
+                type="button"
+                onClick={() => setFilterStatus(s)}
+                className={`px-4 py-2 rounded-full border-0 text-xs font-semibold transition-colors ${
+                  filterStatus === s
+                    ? "bg-brand text-on-brand"
+                    : "bg-pill-inactive text-pill-inactive-fg hover:bg-muted"
+                }`}
+              >
+                {s}
+              </button>
+            ))}
 
             {categoriesList.length > 2 && (
               <div className="relative">
                 <select
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="bg-surface border border-border-strong text-xs font-semibold text-fg-primary rounded-lg pl-3.5 pr-9 py-2 appearance-none cursor-pointer"
+                  className="bg-pill-inactive border-0 text-xs font-semibold text-pill-inactive-fg rounded-full pl-4 pr-9 py-2 appearance-none cursor-pointer focus:ring-2 focus:ring-brand/20"
                 >
                   {categoriesList.map((cat) => (
                     <option key={cat} value={cat}>
@@ -303,27 +302,27 @@ export default function ModelSets() {
                     </option>
                   ))}
                 </select>
-                <ChevronDown className="h-4 w-4 text-fg-muted absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <ChevronDown className="h-4 w-4 text-fg-muted absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               </div>
             )}
           </div>
         </div>
 
         {/* Table */}
-        <div className="bg-surface border border-border rounded-xl overflow-hidden shadow-card">
+        <div className="bg-surface border border-border rounded-[20px] overflow-hidden shadow-card dark:shadow-none">
           {loading ? (
             <div className="p-16 flex flex-col items-center justify-center">
-              <Loader2 className="h-8 w-8 text-brand animate-spin mb-3" />
+              <Loader2 className="h-8 w-8 text-brand-fg animate-spin mb-3" />
               <p className="text-xs text-fg-muted font-medium">
                 Loading examination bundles from database...
               </p>
             </div>
           ) : filteredSets.length === 0 ? (
             <div className="p-16 flex flex-col items-center justify-center text-center">
-              <div className="h-12 w-12 rounded-xl bg-brand-soft text-brand-fg flex items-center justify-center mb-3">
+              <div className="h-12 w-12 rounded-2xl bg-subtle text-fg-primary flex items-center justify-center mb-3">
                 <FileX2 className="h-6 w-6" />
               </div>
-              <h3 className="text-base font-bold text-fg-primary font-headline mb-1">
+              <h3 className="text-base font-bold text-fg-primary mb-1">
                 No Model Sets Found
               </h3>
               <p className="text-xs text-fg-muted max-w-sm mb-5">
@@ -335,7 +334,7 @@ export default function ModelSets() {
               </p>
               <Link
                 href="/model-sets/create"
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand hover:bg-brand-hover text-white text-xs font-semibold rounded-lg transition-colors"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-brand hover:bg-brand-hover text-on-brand text-xs font-semibold rounded-full transition-colors"
               >
                 <Plus className="h-4 w-4" />
                 Create First Set
@@ -346,22 +345,22 @@ export default function ModelSets() {
               <table className="w-full min-w-[680px] text-left">
                 <thead>
                   <tr className="border-b border-border bg-subtle/60">
-                    <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                    <th className="px-5 py-3.5 text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted">
                       Set ID
                     </th>
-                    <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                    <th className="px-5 py-3.5 text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted">
                       Exam Title &amp; Category
                     </th>
-                    <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                    <th className="px-5 py-3.5 text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted">
                       Questions
                     </th>
-                    <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                    <th className="px-5 py-3.5 text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted">
                       Duration
                     </th>
-                    <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                    <th className="px-5 py-3.5 text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted">
                       Status
                     </th>
-                    <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted text-right">
+                    <th className="px-5 py-3.5 text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted text-right">
                       Actions
                     </th>
                   </tr>
@@ -375,12 +374,12 @@ export default function ModelSets() {
                         className="hover:bg-subtle/40 transition-colors group"
                       >
                         <td className="px-5 py-4">
-                          <span className="inline-flex px-2.5 py-1 rounded-md bg-subtle border border-border text-xs font-mono font-semibold text-brand-fg">
+                          <span className="inline-flex px-2.5 py-1 rounded-full bg-pill-inactive text-xs font-mono font-bold text-pill-inactive-fg tabular-nums">
                             {set.setId}
                           </span>
                         </td>
                         <td className="px-5 py-4">
-                          <p className="text-sm font-semibold text-fg-primary font-nepali group-hover:text-brand-fg transition-colors">
+                          <p className="text-sm font-bold text-fg-primary font-nepali">
                             {set.title}
                           </p>
                           <div className="flex items-center gap-2 mt-1.5">
@@ -388,7 +387,7 @@ export default function ModelSets() {
                               {set.category || "General"}
                             </Badge>
                             {set.premium && (
-                              <Badge variant="warning">Premium</Badge>
+                              <Badge variant="warning">PRO</Badge>
                             )}
                           </div>
                         </td>
@@ -396,14 +395,14 @@ export default function ModelSets() {
                           <button
                             type="button"
                             onClick={() => handleViewQuestions(set)}
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-subtle hover:bg-brand-soft border border-border hover:border-brand/30 text-xs font-semibold text-fg-primary hover:text-brand-fg transition-colors tabular-nums"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-pill-inactive hover:bg-brand hover:text-on-brand text-xs font-mono font-semibold text-pill-inactive-fg transition-colors tabular-nums"
                             title="Inspect Linked Questions"
                           >
-                            <HelpCircle className="h-3.5 w-3.5 text-brand-fg" />
+                            <HelpCircle className="h-3.5 w-3.5" />
                             <span>{set.questionsCount} items</span>
                           </button>
                         </td>
-                        <td className="px-5 py-4 text-sm text-fg-secondary font-medium tabular-nums">
+                        <td className="px-5 py-4 text-sm font-mono text-fg-secondary font-medium tabular-nums">
                           {set.duration} mins
                         </td>
                         <td className="px-5 py-4">
@@ -425,7 +424,7 @@ export default function ModelSets() {
                           <div className="inline-flex items-center justify-end gap-1">
                             <Link
                               href={`/model-sets/create?id=${set.id}`}
-                              className="p-2 rounded-lg text-fg-muted hover:text-fg-primary hover:bg-subtle transition-colors"
+                              className="p-2 rounded-full text-fg-muted hover:text-fg-primary hover:bg-subtle transition-colors"
                               title="Edit Set & Questions"
                               aria-label="Edit Set"
                             >
@@ -434,7 +433,7 @@ export default function ModelSets() {
                             <button
                               type="button"
                               onClick={() => handleDelete(set.id, set.title)}
-                              className="p-2 rounded-lg text-fg-muted hover:text-danger-fg hover:bg-danger-soft transition-colors"
+                              className="p-2 rounded-full text-fg-muted hover:text-danger-fg hover:bg-danger-soft transition-colors"
                               title="Delete Model Set"
                               aria-label="Delete Set"
                             >
@@ -452,16 +451,16 @@ export default function ModelSets() {
         </div>
       </div>
 
-      {/* Questions Inspection Modal */}
+      {/* Printed Paper Questions Inspection Modal */}
       {viewingSet && (
-        <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-surface border border-border rounded-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+        <div className="fixed inset-0 bg-black/55 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-surface border border-border rounded-[24px] w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
             <div className="px-6 py-4 border-b border-border flex items-center justify-between bg-subtle/60">
               <div className="min-w-0 pr-4">
-                <h3 className="text-base font-bold text-fg-primary font-headline truncate">
+                <h3 className="text-base font-bold text-fg-primary truncate">
                   {viewingSet.title}
                 </h3>
-                <p className="text-xs text-fg-muted mt-0.5">
+                <p className="text-xs text-fg-muted font-mono mt-0.5 tabular-nums">
                   {viewingSet.setId} · {viewingSet.category} ·{" "}
                   {viewQuestions.length} Questions
                 </p>
@@ -469,17 +468,17 @@ export default function ModelSets() {
               <button
                 type="button"
                 onClick={() => setViewingSet(null)}
-                className="p-1.5 rounded-lg text-fg-muted hover:text-fg-primary hover:bg-subtle transition-colors"
+                className="p-1.5 rounded-full text-fg-muted hover:text-fg-primary hover:bg-subtle transition-colors"
                 aria-label="Close modal"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto custom-scrollbar p-6 flex flex-col gap-4">
+            <div className="flex-1 overflow-y-auto custom-scrollbar divide-y divide-border">
               {loadingQuestions ? (
                 <div className="py-12 flex flex-col items-center justify-center">
-                  <Loader2 className="h-8 w-8 text-brand animate-spin mb-2" />
+                  <Loader2 className="h-8 w-8 text-brand-fg animate-spin mb-2" />
                   <p className="text-xs text-fg-muted">Loading questions...</p>
                 </div>
               ) : viewQuestions.length === 0 ? (
@@ -488,24 +487,23 @@ export default function ModelSets() {
                 </div>
               ) : (
                 viewQuestions.map((q, idx) => (
-                  <div
-                    key={q.id || idx}
-                    className="bg-subtle/50 p-4 rounded-xl border border-border"
-                  >
-                    <div className="flex items-center gap-2 mb-2.5 flex-wrap">
+                  <div key={q.id || idx} className="p-6">
+                    <div className="flex items-center gap-2 mb-3 flex-wrap">
                       <Badge variant="brand">
-                        Q{(idx + 1).toString().padStart(2, "0")}
+                        <span className="font-mono">
+                          Q{(idx + 1).toString().padStart(2, "0")}
+                        </span>
                       </Badge>
                       <Badge variant="neutral">{q.difficulty || "Easy"}</Badge>
-                      <span className="text-xs text-fg-muted">
+                      <span className="text-xs text-fg-muted font-mono">
                         Answer:{" "}
-                        <strong className="text-brand-fg">
+                        <strong className="text-fg-primary">
                           {q.correct_option_id}
                         </strong>
                       </span>
                     </div>
 
-                    <p className="text-sm font-semibold text-fg-primary font-nepali leading-relaxed mb-1">
+                    <p className="text-[15px] font-bold text-fg-primary font-nepali leading-relaxed mb-1">
                       {q.text_np}
                     </p>
                     {q.text_en && (
@@ -514,20 +512,45 @@ export default function ModelSets() {
                       </p>
                     )}
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
+                    {/* Printed OMR Option Rows (no icons inside option rows) */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
                       {(q.options || []).map((opt) => {
                         const isCorrect = q.correct_option_id === opt.id;
                         return (
                           <div
                             key={opt.id}
-                            className={`p-2.5 rounded-lg text-xs border ${
+                            style={
                               isCorrect
-                                ? "bg-success-soft border-success/40 text-success-fg font-semibold"
-                                : "bg-surface border-border text-fg-secondary"
+                                ? {
+                                    backgroundColor: semantic.correctSoftFill,
+                                    color: semantic.correctText,
+                                  }
+                                : undefined
+                            }
+                            className={`p-3 rounded-xl text-xs flex items-center gap-2.5 ${
+                              isCorrect
+                                ? "font-semibold"
+                                : "bg-subtle/60 text-fg-secondary"
                             }`}
                           >
-                            <span className="font-bold mr-1.5">{opt.id}.</span>
-                            <span className="font-nepali">
+                            <span
+                              style={
+                                isCorrect
+                                  ? {
+                                      backgroundColor: semantic.correctSolid,
+                                      color: "#FFFFFF",
+                                    }
+                                  : undefined
+                              }
+                              className={`h-6 w-6 rounded-full flex items-center justify-center font-mono text-[11px] font-bold shrink-0 ${
+                                isCorrect
+                                  ? ""
+                                  : "bg-surface text-fg-primary border border-border"
+                              }`}
+                            >
+                              {opt.id}
+                            </span>
+                            <span className="font-nepali text-sm">
                               {opt.textNp || opt.textEn}
                             </span>
                           </div>
@@ -536,9 +559,11 @@ export default function ModelSets() {
                     </div>
 
                     {q.note && (
-                      <div className="mt-3 flex items-start gap-2 px-3 py-2.5 bg-warning-soft border border-warning/25 rounded-lg">
-                        <Lightbulb className="h-4 w-4 text-warning shrink-0 mt-0.5" />
-                        <p className="text-xs text-warning-fg font-nepali leading-relaxed">
+                      <div className="mt-3.5 px-4 py-3 bg-subtle rounded-xl">
+                        <p className="text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted mb-1">
+                          Explanation
+                        </p>
+                        <p className="text-xs text-fg-secondary font-nepali leading-relaxed">
                           {q.note}
                         </p>
                       </div>
@@ -551,7 +576,7 @@ export default function ModelSets() {
             <div className="px-6 py-3.5 border-t border-border bg-subtle/60 flex justify-between items-center">
               <Link
                 href={`/model-sets/create?id=${viewingSet.id}`}
-                className="px-4 py-2 bg-brand hover:bg-brand-hover text-white text-xs font-semibold rounded-lg transition-colors"
+                className="px-5 py-2 bg-brand hover:bg-brand-hover text-on-brand text-xs font-semibold rounded-full transition-colors"
               >
                 Edit in Exam Builder
               </Link>

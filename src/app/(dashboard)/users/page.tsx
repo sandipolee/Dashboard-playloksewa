@@ -5,7 +5,6 @@ import {
   Award,
   Download,
   MoreVertical,
-  Search,
   TrendingUp,
   UserCheck,
   Users,
@@ -13,6 +12,7 @@ import {
 import { PageHeader } from "@/components/ui/PageHeader";
 import { StatCard } from "@/components/ui/StatCard";
 import { Badge } from "@/components/ui/Badge";
+import { PillSearchBar } from "@/components/ui/PillSearchBar";
 
 interface UserItem {
   id: string;
@@ -114,7 +114,7 @@ export default function UserManagement() {
         actions={
           <button
             type="button"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-border bg-surface hover:bg-subtle text-fg-primary text-xs font-semibold shadow-card transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-pill-inactive hover:bg-muted text-pill-inactive-fg text-xs font-semibold transition-colors"
           >
             <Download className="h-3.5 w-3.5" />
             Export CSV
@@ -124,7 +124,7 @@ export default function UserManagement() {
 
       <div className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 max-w-7xl mx-auto w-full pb-16 space-y-6">
         {/* Stat Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 animate-settle">
           <StatCard
             label="Total Candidates"
             value="14,820"
@@ -151,29 +151,26 @@ export default function UserManagement() {
           />
         </div>
 
-        {/* Search & Filter */}
-        <div className="bg-surface border border-border rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-card">
-          <div className="relative flex-1 min-w-[240px] max-w-md">
-            <Search className="h-4 w-4 text-fg-muted absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              placeholder="Search candidate by name, email, or user ID..."
+        {/* Search & Filter Bar */}
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex-1 min-w-[240px] max-w-md">
+            <PillSearchBar
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-surface border border-border-strong rounded-lg pl-10 pr-4 py-2 text-sm text-fg-primary placeholder:text-fg-muted transition-all"
+              onChange={setSearch}
+              placeholder="Search candidate by name, email, or user ID..."
             />
           </div>
 
-          <div className="flex items-center gap-1 bg-subtle p-1 rounded-lg border border-border">
+          <div className="flex items-center gap-2 flex-wrap">
             {(["All", "Premium", "Student", "Editor"] as const).map((r) => (
               <button
                 key={r}
                 type="button"
                 onClick={() => setRoleFilter(r)}
-                className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-all ${
+                className={`px-4 py-2 rounded-full border-0 text-xs font-semibold transition-colors ${
                   roleFilter === r
-                    ? "bg-surface text-fg-primary shadow-card"
-                    : "text-fg-muted hover:text-fg-primary"
+                    ? "bg-brand text-on-brand"
+                    : "bg-pill-inactive text-pill-inactive-fg hover:bg-muted"
                 }`}
               >
                 {r}
@@ -183,27 +180,27 @@ export default function UserManagement() {
         </div>
 
         {/* Users Table */}
-        <div className="bg-surface border border-border rounded-xl overflow-hidden shadow-card">
+        <div className="bg-surface border border-border rounded-[20px] overflow-hidden shadow-card dark:shadow-none">
           <div className="overflow-x-auto custom-scrollbar">
             <table className="w-full min-w-[680px] text-left">
               <thead>
                 <tr className="border-b border-border bg-subtle/60">
-                  <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                  <th className="px-5 py-3.5 text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted">
                     Candidate
                   </th>
-                  <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                  <th className="px-5 py-3.5 text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted">
                     Membership
                   </th>
-                  <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                  <th className="px-5 py-3.5 text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted">
                     Exams Taken
                   </th>
-                  <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                  <th className="px-5 py-3.5 text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted">
                     Avg Score
                   </th>
-                  <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                  <th className="px-5 py-3.5 text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted">
                     Joined Date
                   </th>
-                  <th className="px-5 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-fg-muted text-right">
+                  <th className="px-5 py-3.5 text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted text-right">
                     Actions
                   </th>
                 </tr>
@@ -224,11 +221,11 @@ export default function UserManagement() {
                     >
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="h-9 w-9 rounded-full bg-brand-soft border border-brand/20 text-brand-fg font-bold text-xs flex items-center justify-center shrink-0">
+                          <div className="h-9 w-9 rounded-full bg-avatar text-white font-bold text-xs flex items-center justify-center shrink-0">
                             {user.name.charAt(0)}
                           </div>
                           <div>
-                            <p className="text-sm font-semibold text-fg-primary leading-tight">
+                            <p className="text-sm font-bold text-fg-primary leading-tight">
                               {user.name}
                             </p>
                             <p className="text-xs text-fg-muted mt-0.5">
@@ -242,11 +239,11 @@ export default function UserManagement() {
                         <Badge variant={roleVariant}>{user.role}</Badge>
                       </td>
 
-                      <td className="px-5 py-4 text-sm font-medium text-fg-primary tabular-nums">
+                      <td className="px-5 py-4 text-sm font-medium font-mono text-fg-primary tabular-nums">
                         {user.examsTaken} tests
                       </td>
 
-                      <td className="px-5 py-4 text-sm font-bold text-success-fg tabular-nums">
+                      <td className="px-5 py-4 text-sm font-bold font-mono text-success-fg tabular-nums">
                         {user.avgScore}
                       </td>
 
@@ -257,7 +254,7 @@ export default function UserManagement() {
                       <td className="px-5 py-4 text-right">
                         <button
                           type="button"
-                          className="p-2 rounded-lg text-fg-muted hover:text-fg-primary hover:bg-subtle transition-colors"
+                          className="p-2 rounded-full text-fg-muted hover:text-fg-primary hover:bg-subtle transition-colors"
                           title="View Profile"
                           aria-label="View Profile"
                         >

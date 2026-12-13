@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  Bell,
   BookOpenCheck,
   CheckCircle2,
   FileEdit,
@@ -19,6 +20,7 @@ import {
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Badge } from "@/components/ui/Badge";
 import { StatCard } from "@/components/ui/StatCard";
+import { DynamicGreetingBanner } from "@/components/editorial/HomeGraphics";
 
 interface ModelSetItem {
   id: string;
@@ -87,7 +89,7 @@ export default function Dashboard() {
   return (
     <div className="flex-1 flex flex-col overflow-hidden bg-canvas">
       <PageHeader
-        title="Overview"
+        title="Home"
         badge={
           <Badge variant="success" dot>
             Supabase Live
@@ -95,16 +97,24 @@ export default function Dashboard() {
         }
         actions={
           <>
+            <button
+              type="button"
+              aria-label="Notifications"
+              className="relative h-9 w-9 rounded-full bg-subtle hover:bg-muted/70 text-fg-primary flex items-center justify-center transition-colors"
+            >
+              <Bell className="h-4 w-4" />
+              <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-notification-dot ring-2 ring-surface" />
+            </button>
             <Link
               href="/practice"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-border bg-surface hover:bg-subtle text-fg-primary text-xs font-semibold shadow-card transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-pill-inactive hover:bg-muted text-pill-inactive-fg text-xs font-semibold transition-colors"
             >
-              <Gamepad2 className="h-4 w-4 text-brand-fg" />
+              <Gamepad2 className="h-4 w-4" />
               Play Quiz
             </Link>
             <Link
               href="/model-sets/create"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand hover:bg-brand-hover text-white text-xs font-semibold shadow-sm transition-all active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand hover:bg-brand-hover text-on-brand text-xs font-semibold transition-all active:scale-[0.98]"
             >
               <Plus className="h-4 w-4" />
               New Exam Set
@@ -114,10 +124,12 @@ export default function Dashboard() {
       />
 
       <div className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 max-w-7xl mx-auto w-full pb-16 space-y-6">
+        <DynamicGreetingBanner userName="Admin" />
+
         {/* Greeting Strip */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-xl font-bold text-fg-primary font-headline tracking-tight">
+            <h2 className="text-2xl font-extrabold text-fg-primary tracking-[-0.025em]">
               Loksewa Management Console
             </h2>
             <p className="text-sm text-fg-secondary mt-0.5">
@@ -128,14 +140,14 @@ export default function Dashboard() {
           <div className="flex items-center gap-2">
             <Link
               href="/model-sets"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface hover:bg-subtle text-fg-secondary hover:text-fg-primary text-xs font-semibold shadow-card transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-pill-inactive hover:bg-muted text-pill-inactive-fg text-xs font-semibold transition-colors"
             >
               <FileSpreadsheet className="h-3.5 w-3.5" />
               Exam Sets ({totalSets})
             </Link>
             <Link
               href="/questions"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-surface hover:bg-subtle text-fg-secondary hover:text-fg-primary text-xs font-semibold shadow-card transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-pill-inactive hover:bg-muted text-pill-inactive-fg text-xs font-semibold transition-colors"
             >
               <BookOpenCheck className="h-3.5 w-3.5" />
               Question Bank
@@ -144,7 +156,7 @@ export default function Dashboard() {
         </div>
 
         {/* KPI Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 animate-settle">
           <StatCard
             label="Total Model Sets"
             value={loading ? "—" : totalSets}
@@ -176,10 +188,10 @@ export default function Dashboard() {
         </div>
 
         {/* Database Model Sets Table */}
-        <div className="bg-surface border border-border rounded-xl overflow-hidden shadow-card">
+        <div className="bg-surface border border-border rounded-[20px] overflow-hidden shadow-card dark:shadow-none">
           <div className="px-5 py-4 flex flex-wrap items-center justify-between gap-3 border-b border-border">
             <div>
-              <h3 className="text-sm font-bold text-fg-primary font-headline">
+              <h3 className="text-base font-bold text-fg-primary tracking-tight">
                 Database Model Sets &amp; Practice Bundles
               </h3>
               <p className="text-xs text-fg-muted mt-0.5">
@@ -188,7 +200,7 @@ export default function Dashboard() {
             </div>
             <Link
               href="/model-sets"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-brand-fg hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-bold text-brand-fg hover:underline"
             >
               View full list
               <ArrowRight className="h-3.5 w-3.5" />
@@ -197,17 +209,17 @@ export default function Dashboard() {
 
           {loading ? (
             <div className="p-12 text-center">
-              <Loader2 className="h-7 w-7 text-brand animate-spin mx-auto mb-2.5" />
+              <Loader2 className="h-7 w-7 text-brand-fg animate-spin mx-auto mb-2.5" />
               <p className="text-xs text-fg-muted font-medium">
                 Loading live data from Supabase...
               </p>
             </div>
           ) : sets.length === 0 ? (
             <div className="p-12 text-center">
-              <div className="h-12 w-12 rounded-xl bg-brand-soft text-brand-fg flex items-center justify-center mx-auto mb-3">
+              <div className="h-12 w-12 rounded-2xl bg-subtle text-fg-primary flex items-center justify-center mx-auto mb-3">
                 <FileSpreadsheet className="h-6 w-6" />
               </div>
-              <p className="text-sm font-semibold text-fg-primary">
+              <p className="text-sm font-bold text-fg-primary">
                 No model sets found in database
               </p>
               <p className="text-xs text-fg-muted mt-1 mb-4">
@@ -215,7 +227,7 @@ export default function Dashboard() {
               </p>
               <Link
                 href="/model-sets/create"
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand hover:bg-brand-hover text-white text-xs font-semibold rounded-lg transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand hover:bg-brand-hover text-on-brand text-xs font-semibold rounded-full transition-colors"
               >
                 <Plus className="h-4 w-4" />
                 Create Exam Set
@@ -226,22 +238,22 @@ export default function Dashboard() {
               <table className="w-full min-w-[640px] text-left">
                 <thead>
                   <tr className="border-b border-border bg-subtle/60">
-                    <th className="px-5 py-3 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                    <th className="px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted">
                       Set ID
                     </th>
-                    <th className="px-5 py-3 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                    <th className="px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted">
                       Title &amp; Category
                     </th>
-                    <th className="px-5 py-3 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                    <th className="px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted">
                       Questions
                     </th>
-                    <th className="px-5 py-3 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                    <th className="px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted">
                       Duration
                     </th>
-                    <th className="px-5 py-3 text-[11px] font-semibold uppercase tracking-wider text-fg-muted">
+                    <th className="px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted">
                       Status
                     </th>
-                    <th className="px-5 py-3 text-[11px] font-semibold uppercase tracking-wider text-fg-muted text-right">
+                    <th className="px-5 py-3 text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted text-right">
                       Action
                     </th>
                   </tr>
@@ -253,22 +265,24 @@ export default function Dashboard() {
                       className="hover:bg-subtle/40 transition-colors"
                     >
                       <td className="px-5 py-3.5">
-                        <span className="inline-flex px-2 py-0.5 rounded-md bg-subtle border border-border font-mono text-xs font-semibold text-brand-fg">
+                        <span className="inline-flex px-2.5 py-1 rounded-full bg-pill-inactive font-mono text-xs font-bold text-pill-inactive-fg tabular-nums">
                           {set.setId}
                         </span>
                       </td>
                       <td className="px-5 py-3.5">
-                        <p className="text-sm font-semibold text-fg-primary font-nepali leading-snug">
+                        <p className="text-sm font-bold text-fg-primary font-nepali leading-snug">
                           {set.title}
                         </p>
                         <div className="mt-1">
-                          <Badge variant="brand">{set.category || "General"}</Badge>
+                          <Badge variant="brand">
+                            {set.category || "General"}
+                          </Badge>
                         </div>
                       </td>
-                      <td className="px-5 py-3.5 text-sm font-medium text-fg-primary tabular-nums">
+                      <td className="px-5 py-3.5 text-sm font-medium font-mono text-fg-primary tabular-nums">
                         {set.questionsCount || 0} items
                       </td>
-                      <td className="px-5 py-3.5 text-sm text-fg-secondary tabular-nums">
+                      <td className="px-5 py-3.5 text-sm font-mono text-fg-secondary tabular-nums">
                         {set.duration || 45} mins
                       </td>
                       <td className="px-5 py-3.5">
@@ -287,14 +301,14 @@ export default function Dashboard() {
                             href={`/quiz?setId=${encodeURIComponent(
                               set.id
                             )}&title=${encodeURIComponent(set.title)}`}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-brand-soft hover:bg-brand text-brand-fg hover:text-white text-xs font-semibold transition-colors"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-brand hover:bg-brand-hover text-on-brand text-xs font-semibold transition-colors"
                           >
                             <Play className="h-3 w-3" />
                             Play
                           </Link>
                           <Link
                             href={`/model-sets/create?id=${set.id}`}
-                            className="p-1.5 rounded-lg text-fg-muted hover:text-fg-primary hover:bg-subtle transition-colors"
+                            className="p-2 rounded-full text-fg-muted hover:text-fg-primary hover:bg-subtle transition-colors"
                             title="Edit Set"
                             aria-label="Edit Set"
                           >
@@ -313,10 +327,10 @@ export default function Dashboard() {
         {/* Activity & System Status Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           {/* Activity Chart */}
-          <div className="lg:col-span-2 bg-surface border border-border rounded-xl p-5 shadow-card flex flex-col justify-between">
+          <div className="lg:col-span-2 bg-surface border border-border rounded-[20px] p-5 shadow-card dark:shadow-none flex flex-col justify-between">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div>
-                <h3 className="text-sm font-bold text-fg-primary font-headline">
+                <h3 className="text-base font-bold text-fg-primary tracking-tight">
                   Platform Activity
                 </h3>
                 <p className="text-xs text-fg-muted mt-0.5">
@@ -324,16 +338,16 @@ export default function Dashboard() {
                 </p>
               </div>
 
-              <div className="flex items-center bg-subtle p-1 rounded-lg border border-border">
+              <div className="flex items-center gap-1">
                 {(["7D", "30D", "1Y"] as const).map((t) => (
                   <button
                     key={t}
                     type="button"
                     onClick={() => setTimeframe(t)}
-                    className={`px-3 py-1 text-xs font-semibold rounded-md transition-all ${
+                    className={`px-3 py-1 text-xs font-semibold rounded-full transition-colors ${
                       timeframe === t
-                        ? "bg-surface text-fg-primary shadow-card"
-                        : "text-fg-muted hover:text-fg-primary"
+                        ? "bg-brand text-on-brand"
+                        : "bg-pill-inactive text-pill-inactive-fg hover:bg-muted"
                     }`}
                   >
                     {t}
@@ -349,10 +363,10 @@ export default function Dashboard() {
                   className="flex-1 h-full flex items-end group/bar relative"
                 >
                   <div
-                    className="w-full bg-brand/25 hover:bg-brand rounded-t-md transition-colors cursor-pointer"
+                    className="w-full bg-brand/20 hover:bg-brand rounded-t-md transition-colors cursor-pointer"
                     style={{ height: `${h}%` }}
                   />
-                  <div className="absolute -top-7 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-surface border border-border shadow-dropdown text-[11px] font-semibold text-fg-primary opacity-0 group-hover/bar:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-10 tabular-nums">
+                  <div className="absolute -top-7 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-surface border border-border shadow-dropdown text-[11px] font-mono font-bold text-fg-primary opacity-0 group-hover/bar:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-10 tabular-nums">
                     {h * 4} tests
                   </div>
                 </div>
@@ -361,9 +375,9 @@ export default function Dashboard() {
           </div>
 
           {/* System Node Status */}
-          <div className="bg-surface border border-border rounded-xl p-5 shadow-card flex flex-col justify-between">
+          <div className="bg-surface border border-border rounded-[20px] p-5 shadow-card dark:shadow-none flex flex-col justify-between">
             <div>
-              <h3 className="text-sm font-bold text-fg-primary font-headline mb-3.5">
+              <h3 className="text-base font-bold text-fg-primary tracking-tight mb-3.5">
                 System Node Status
               </h3>
               <div className="flex flex-col gap-2.5">
@@ -374,7 +388,7 @@ export default function Dashboard() {
                 ].map((node) => (
                   <div
                     key={node.name}
-                    className="flex items-center justify-between p-3 rounded-lg bg-subtle/70 border border-border"
+                    className="flex items-center justify-between p-3 rounded-xl bg-subtle/70 border border-border"
                   >
                     <span className="text-xs font-medium text-fg-secondary">
                       {node.name}
@@ -390,7 +404,7 @@ export default function Dashboard() {
 
             <Link
               href="/practice"
-              className="mt-5 w-full py-2.5 bg-brand hover:bg-brand-hover text-white text-xs font-semibold rounded-lg transition-colors text-center shadow-sm inline-flex items-center justify-center gap-1.5"
+              className="mt-5 w-full py-2.5 bg-brand hover:bg-brand-hover text-on-brand text-xs font-semibold rounded-full transition-colors text-center inline-flex items-center justify-center gap-1.5"
             >
               <Gamepad2 className="h-4 w-4" />
               Open Practice Arena

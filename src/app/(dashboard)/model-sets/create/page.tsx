@@ -794,10 +794,10 @@ function CreateModelSetForm() {
       {/* Toast Alert */}
       {toast.type && (
         <div
-          className={`fixed top-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl border shadow-dropdown flex items-center gap-2 max-w-md text-xs font-semibold backdrop-blur-md ${
+          className={`fixed top-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full shadow-dropdown flex items-center gap-2 max-w-md text-xs font-semibold backdrop-blur-md ${
             toast.type === "success"
-              ? "bg-success-soft border-success/30 text-success-fg"
-              : "bg-danger-soft border-danger/30 text-danger-fg"
+              ? "bg-success-soft text-success-fg"
+              : "bg-danger-soft text-danger-fg"
           }`}
         >
           {toast.type === "success" ? (
@@ -871,7 +871,7 @@ function CreateModelSetForm() {
               type="button"
               onClick={handleSaveDraft}
               disabled={isSaving}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-surface hover:bg-subtle border border-border-strong text-fg-primary rounded-lg text-xs font-semibold transition-colors disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-pill-inactive hover:bg-muted text-pill-inactive-fg rounded-full text-xs font-semibold transition-colors disabled:opacity-50"
             >
               <Save className="h-3.5 w-3.5" />
               {setId ? "Save Changes" : "Save Draft"}
@@ -881,7 +881,7 @@ function CreateModelSetForm() {
               type="button"
               onClick={handlePublish}
               disabled={isSaving}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand hover:bg-brand-hover text-white text-xs font-semibold rounded-lg shadow-sm transition-all active:scale-[0.98] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand hover:bg-brand-hover text-on-brand text-xs font-semibold rounded-full transition-all active:scale-[0.98] disabled:opacity-50"
             >
               <Rocket className="h-3.5 w-3.5" />
               {setId ? "Update & Publish" : "Publish Set"}
@@ -892,23 +892,23 @@ function CreateModelSetForm() {
         {/* Scrollable Builder Area */}
         <div className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 max-w-6xl mx-auto w-full pb-20 space-y-6">
           {/* Metadata Card */}
-          <section className="bg-surface rounded-xl p-5 border border-border shadow-card">
+          <section className="bg-surface rounded-[20px] p-5 border border-border shadow-card dark:shadow-none">
             <div className="flex items-start justify-between gap-3 mb-3">
               <div className="flex items-center gap-2.5">
-                <div className="h-8 w-8 rounded-lg bg-brand-soft text-brand-fg flex items-center justify-center shrink-0">
+                <div className="h-8 w-8 rounded-xl bg-brand-soft text-brand-fg flex items-center justify-center shrink-0">
                   <SlidersHorizontal className="h-4 w-4" />
                 </div>
-                <h2 className="text-sm font-bold text-fg-primary font-headline">
+                <h2 className="text-sm font-bold text-fg-primary">
                   Exam Information &amp; Marking Rules
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setIsEditingMetadata(!isEditingMetadata)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors border ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
                   isEditingMetadata
-                    ? "bg-brand border-brand text-white"
-                    : "bg-subtle border-border text-fg-secondary hover:text-fg-primary hover:bg-muted/60"
+                    ? "bg-brand text-on-brand"
+                    : "bg-pill-inactive text-pill-inactive-fg hover:bg-muted"
                 }`}
               >
                 {isEditingMetadata ? (
@@ -993,7 +993,7 @@ function CreateModelSetForm() {
               <button
                 type="button"
                 onClick={handleAppendQuestion}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-brand-soft hover:bg-brand text-brand-fg hover:text-white border border-brand/25 rounded-lg text-xs font-semibold transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand hover:bg-brand-hover text-on-brand rounded-full text-xs font-semibold transition-colors"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Add Question
@@ -1001,11 +1001,11 @@ function CreateModelSetForm() {
             </div>
 
             {questions.length === 0 ? (
-              <div className="bg-surface border-2 border-dashed border-border-strong rounded-xl p-10 flex flex-col items-center justify-center text-center">
-                <div className="h-12 w-12 rounded-xl bg-brand-soft text-brand-fg flex items-center justify-center mb-4">
+              <div className="bg-surface border-2 border-dashed border-border-strong rounded-[20px] p-10 flex flex-col items-center justify-center text-center">
+                <div className="h-12 w-12 rounded-2xl bg-brand-soft text-brand-fg flex items-center justify-center mb-4">
                   <HelpCircle className="h-6 w-6" />
                 </div>
-                <h3 className="text-base font-bold text-fg-primary font-headline mb-1.5">
+                <h3 className="text-base font-bold text-fg-primary mb-1.5">
                   No Questions in Pipeline
                 </h3>
                 <p className="text-xs text-fg-secondary max-w-md mb-6 leading-relaxed">
@@ -1015,7 +1015,7 @@ function CreateModelSetForm() {
                   <button
                     type="button"
                     onClick={handleAppendQuestion}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand hover:bg-brand-hover text-white text-xs font-semibold rounded-lg transition-colors shadow-sm"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand hover:bg-brand-hover text-on-brand text-xs font-semibold rounded-full transition-colors"
                   >
                     <PlusCircle className="h-4 w-4" />
                     Create Single Question
@@ -1029,7 +1029,7 @@ function CreateModelSetForm() {
                         document.getElementById("importer-section");
                       element?.scrollIntoView({ behavior: "smooth" });
                     }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-subtle hover:bg-muted/70 border border-border text-fg-primary text-xs font-semibold rounded-lg transition-colors"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-pill-inactive hover:bg-muted text-pill-inactive-fg text-xs font-semibold rounded-full transition-colors"
                   >
                     <Code2 className="h-4 w-4" />
                     Load JSON Sample
@@ -1296,7 +1296,7 @@ function CreateModelSetForm() {
                   <button
                     type="button"
                     onClick={handlePasteImport}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand hover:bg-brand-hover text-white text-xs font-semibold rounded-lg transition-colors shadow-sm"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand hover:bg-brand-hover text-on-brand text-xs font-semibold rounded-full transition-colors"
                   >
                     <Upload className="h-3.5 w-3.5" />
                     Parse &amp; Import Questions

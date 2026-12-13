@@ -1,14 +1,24 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  ReactNode,
+} from "react";
 
-type ThemeMode = "dark" | "light" | "system";
+export type ThemeMode = "dark" | "light" | "system";
+export type ColorStyle = "minimal" | "colorful";
 
 interface ThemeContextType {
   theme: ThemeMode;
   resolvedTheme: "dark" | "light";
   setTheme: (theme: ThemeMode) => void;
   toggleTheme: () => void;
+  colorStyle: ColorStyle;
+  setColorStyle: (style: ColorStyle) => void;
+  toggleColorStyle: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -16,6 +26,7 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<ThemeMode>("light");
   const [resolvedTheme, setResolvedTheme] = useState<"dark" | "light">("light");
+  const [colorStyle, setColorStyleState] = useState<ColorStyle>("minimal");
   const [mounted, setMounted] = useState(false);
 
   const applyTheme = (targetTheme: ThemeMode) => {
@@ -42,12 +53,25 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const applyColorStyle = (targetStyle: ColorStyle) => {
+    document.documentElement.setAttribute("data-style", targetStyle);
+  };
+
   useEffect(() => {
     setMounted(true);
-    const saved = localStorage.getItem("app_theme") as ThemeMode | null;
-    const initialTheme: ThemeMode = saved || "light";
+    const savedTheme = localStorage.getItem("app_theme") as ThemeMode | null;
+    const savedStyle = localStorage.getItem(
+      "app_color_style"
+    ) as ColorStyle | null;
+
+    const initialTheme: ThemeMode = savedTheme || "light";
+    const initialStyle: ColorStyle =
+      savedStyle === "colorful" ? "colorful" : "minimal";
+
     setThemeState(initialTheme);
+    setColorStyleState(initialStyle);
     applyTheme(initialTheme);
+    applyColorStyle(initialStyle);
 
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
     const handleChange = () => {
@@ -70,6 +94,16 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     setTheme(nextTheme);
   };
 
+  const setColorStyle = (newStyle: ColorStyle) => {
+    setColorStyleState(newStyle);
+    localStorage.setItem("app_color_style", newStyle);
+    applyColorStyle(newStyle);
+  };
+
+  const toggleColorStyle = () => {
+    setColorStyle(colorStyle === "minimal" ? "colorful" : "minimal");
+  };
+
   return (
     <ThemeContext.Provider
       value={{
@@ -77,6 +111,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         resolvedTheme: mounted ? resolvedTheme : "light",
         setTheme,
         toggleTheme,
+        colorStyle: mounted ? colorStyle : "minimal",
+        setColorStyle,
+        toggleColorStyle,
       }}
     >
       {children}

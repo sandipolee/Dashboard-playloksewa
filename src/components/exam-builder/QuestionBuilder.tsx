@@ -103,7 +103,7 @@ export default function QuestionBuilder({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-brand hover:bg-brand-hover text-white shadow-sm transition-colors"
+            className="inline-flex items-center gap-1 px-4 py-1.5 rounded-full text-xs font-semibold bg-brand hover:bg-brand-hover text-on-brand transition-colors"
             title="Save and close question editor"
           >
             <Check className="h-3.5 w-3.5" />
@@ -172,9 +172,9 @@ export default function QuestionBuilder({
                 <button
                   type="button"
                   onClick={() => handleUpdate("correctOptionId", opt.id)}
-                  className={`h-9 w-9 rounded-lg shrink-0 flex items-center justify-center font-bold text-xs transition-all border ${
+                  className={`h-9 w-9 rounded-full shrink-0 flex items-center justify-center font-mono font-bold text-xs transition-all border ${
                     isCorrect
-                      ? "bg-brand border-brand text-white shadow-sm"
+                      ? "bg-brand border-brand text-on-brand"
                       : "bg-subtle border-border text-fg-secondary hover:text-fg-primary"
                   }`}
                   title={

@@ -49,7 +49,7 @@ export default function ExamPreview({ questions, metadata }: ExamPreviewProps) {
           Mobile View Mockup
         </label>
         <div className="relative mx-auto w-[280px] h-[560px] bg-canvas rounded-[36px] border-8 border-border-strong shadow-dropdown overflow-hidden flex flex-col">
-          <div className="pt-6 px-4 pb-4 bg-brand text-white">
+          <div className="pt-6 px-4 pb-4 bg-brand text-on-brand">
             <div className="flex justify-between items-center mb-3">
               <Menu className="h-4 w-4" />
               <span className="text-[10px] font-bold uppercase tracking-widest opacity-90">
@@ -134,7 +134,7 @@ export default function ExamPreview({ questions, metadata }: ExamPreviewProps) {
             </button>
             <button
               type="button"
-              className="flex-1 py-2 bg-brand text-white text-xs font-semibold rounded-lg"
+              className="flex-1 py-2 bg-brand text-on-brand text-xs font-semibold rounded-full"
             >
               Next
             </button>

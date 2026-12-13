@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { useSidebar } from "./SidebarContext";
-import { ThemeToggle } from "./ui/ThemeToggle";
+import { ColorStyleToggle, ThemeToggle } from "./ui/ThemeToggle";
 
 export default function Sidebar() {
   const pathname = usePathname();
@@ -107,12 +107,12 @@ export default function Sidebar() {
           className="flex items-center gap-3 overflow-hidden"
           onClick={closeMobileSidebar}
         >
-          <div className="h-9 w-9 rounded-xl bg-brand text-white flex items-center justify-center shadow-sm shrink-0">
+          <div className="h-9 w-9 rounded-xl bg-brand text-on-brand flex items-center justify-center shrink-0">
             <GraduationCap className="h-5 w-5" />
           </div>
           {showExpanded && (
             <div className="min-w-0">
-              <p className="text-sm font-bold text-fg-primary font-headline leading-tight tracking-tight truncate">
+              <p className="text-sm font-extrabold text-fg-primary tracking-tight leading-tight truncate">
                 Play Loksewa
               </p>
               <p className="text-[11px] text-fg-muted font-medium truncate">
@@ -127,7 +127,7 @@ export default function Sidebar() {
             <button
               type="button"
               onClick={closeMobileSidebar}
-              className="md:hidden h-8 w-8 rounded-lg bg-subtle text-fg-secondary hover:text-fg-primary flex items-center justify-center border border-border transition-colors"
+              className="md:hidden h-8 w-8 rounded-full bg-subtle text-fg-secondary hover:text-fg-primary flex items-center justify-center transition-colors"
               title="Close Sidebar"
               aria-label="Close Sidebar"
             >
@@ -137,7 +137,7 @@ export default function Sidebar() {
             <button
               type="button"
               onClick={toggleSidebar}
-              className="hidden md:flex h-8 w-8 rounded-lg bg-subtle hover:bg-muted/70 text-fg-secondary hover:text-fg-primary items-center justify-center transition-colors border border-border shrink-0"
+              className="hidden md:flex h-8 w-8 rounded-full bg-subtle hover:bg-muted/70 text-fg-secondary hover:text-fg-primary items-center justify-center transition-colors shrink-0"
               title="Collapse Sidebar"
               aria-label="Collapse Sidebar"
             >
@@ -154,7 +154,7 @@ export default function Sidebar() {
             <button
               type="button"
               onClick={toggleSidebar}
-              className="h-9 w-9 rounded-lg bg-subtle hover:bg-muted/70 text-fg-secondary hover:text-fg-primary flex items-center justify-center transition-colors border border-border"
+              className="h-9 w-9 rounded-full bg-subtle hover:bg-muted/70 text-fg-secondary hover:text-fg-primary flex items-center justify-center transition-colors"
               title="Expand Sidebar"
               aria-label="Expand Sidebar"
             >
@@ -163,10 +163,11 @@ export default function Sidebar() {
             <div className="h-px w-8 bg-border" />
           </div>
         )}
+
         {sections.map((section) => (
           <div key={section.title} className="flex flex-col gap-1">
             {showExpanded ? (
-              <h3 className="px-3 text-[11px] font-semibold uppercase tracking-wider text-fg-muted mb-1">
+              <h3 className="px-3 text-[10.5px] font-bold uppercase tracking-[0.09em] text-fg-muted mb-1">
                 {section.title}
               </h3>
             ) : (
@@ -185,20 +186,16 @@ export default function Sidebar() {
                   key={item.name}
                   href={item.path}
                   onClick={closeMobileSidebar}
-                  className={`group relative flex items-center gap-3 px-3 py-2 rounded-lg text-[13px] transition-all ${
+                  className={`group relative flex items-center gap-3 px-3.5 py-2.5 rounded-full text-[13px] transition-all ${
                     isActive
-                      ? "bg-brand-soft text-brand-fg font-semibold"
+                      ? "bg-brand text-on-brand font-semibold"
                       : "text-fg-secondary font-medium hover:text-fg-primary hover:bg-subtle"
                   } ${isCollapsed && !isMobileOpen ? "justify-center px-0" : ""}`}
                 >
-                  {isActive && showExpanded && (
-                    <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 bg-brand rounded-r-full" />
-                  )}
-
                   <Icon
                     className={`h-[18px] w-[18px] shrink-0 transition-colors ${
                       isActive
-                        ? "text-brand-fg"
+                        ? "text-on-brand"
                         : "text-fg-muted group-hover:text-fg-primary"
                     }`}
                   />
@@ -208,7 +205,7 @@ export default function Sidebar() {
                   )}
 
                   {isCollapsed && !isMobileOpen && (
-                    <div className="hidden md:block absolute left-full ml-3 px-2.5 py-1.5 bg-surface text-fg-primary text-xs font-semibold rounded-lg shadow-dropdown border border-border opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 whitespace-nowrap">
+                    <div className="hidden md:block absolute left-full ml-3 px-3 py-1.5 bg-surface text-fg-primary text-xs font-semibold rounded-full shadow-dropdown border border-border opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 whitespace-nowrap">
                       {item.name}
                     </div>
                   )}
@@ -219,20 +216,22 @@ export default function Sidebar() {
         ))}
       </nav>
 
-      {/* Account & Theme Footer */}
+      {/* Account & Appearance Footer */}
       <div className="p-3 border-t border-border bg-subtle/60 shrink-0">
         <div
-          className={`flex items-center gap-2.5 ${
-            isCollapsed && !isMobileOpen ? "flex-col justify-center" : "justify-between"
+          className={`flex items-center gap-2 ${
+            isCollapsed && !isMobileOpen
+              ? "flex-col justify-center"
+              : "justify-between"
           }`}
         >
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="h-8 w-8 rounded-lg bg-brand text-white font-bold text-xs flex items-center justify-center shadow-sm shrink-0">
+            <div className="h-8 w-8 rounded-full bg-avatar text-white font-bold text-xs flex items-center justify-center shrink-0">
               {userInitial}
             </div>
             {showExpanded && (
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-fg-primary truncate leading-tight">
+                <p className="text-xs font-bold text-fg-primary truncate leading-tight">
                   {userDisplayName}
                 </p>
                 <p className="text-[11px] text-fg-muted truncate">
@@ -242,14 +241,19 @@ export default function Sidebar() {
             )}
           </div>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div
+            className={`flex items-center gap-1 shrink-0 ${
+              !showExpanded ? "flex-col" : ""
+            }`}
+          >
+            <ColorStyleToggle className="h-8 w-8 p-0" />
             <ThemeToggle className="h-8 w-8 p-0" />
 
             {showExpanded && (
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="h-8 w-8 rounded-lg border border-border bg-surface text-fg-muted hover:text-danger-fg hover:bg-danger-soft hover:border-danger/20 flex items-center justify-center transition-colors shrink-0"
+                className="h-8 w-8 rounded-full border border-border bg-surface text-fg-muted hover:text-danger-fg hover:bg-danger-soft flex items-center justify-center transition-colors shrink-0"
                 title="Sign Out"
                 aria-label="Sign Out"
               >

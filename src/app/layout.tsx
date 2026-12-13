@@ -3,17 +3,21 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeContext";
 
 export const metadata: Metadata = {
-  title: "Play Loksewa Admin Suite",
-  description: "Admin dashboard and mock exam platform for Play Loksewa",
+  title: "Play Loksewa — Loksewa PSC Preparation & Admin Suite",
+  description:
+    "Editorial exam preparation platform and admin studio for Loksewa PSC Level 4 & Level 5",
 };
 
 const themeInitScript = `
 (function() {
   try {
-    var saved = localStorage.getItem("app_theme");
+    var savedTheme = localStorage.getItem("app_theme");
+    var savedStyle = localStorage.getItem("app_color_style");
     var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    var isDark = saved === "dark" || (saved === "system" && prefersDark);
+    var isDark = savedTheme === "dark" || (savedTheme === "system" && prefersDark);
+    var style = savedStyle === "colorful" ? "colorful" : "minimal";
     var root = document.documentElement;
+    root.setAttribute("data-style", style);
     if (isDark) {
       root.classList.add("dark");
       root.classList.remove("light");
@@ -33,11 +37,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning className="light">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className="light"
+      data-style="minimal"
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Mukta:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Mukta:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
           rel="stylesheet"
         />
       </head>
